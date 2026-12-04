@@ -2,7 +2,8 @@
   "repository": {
     "has_wiki": false,
     "has_projects": false,
-    "has_issues": true,
+    "has_issues": false,
+    "pull_request_creation_policy": "collaborators_only",
     "allow_merge_commit": false,
     "allow_squash_merge": true,
     "allow_rebase_merge": false,
