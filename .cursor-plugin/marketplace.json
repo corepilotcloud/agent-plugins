@@ -11,9 +11,9 @@
   },
   "plugins": [
     {
-      "name": "corepilot",
-      "source": "corepilot",
-      "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets."
+      "name": "corepilot-terminal",
+      "source": "corepilot-terminal",
+      "description": "Work in CorePilot Terminal, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets."
     }
   ]
 }

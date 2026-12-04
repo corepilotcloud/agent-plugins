@@ -40,7 +40,7 @@ with its three manifests and MCP files, and an entry in each marketplace.
 node scripts/check.mjs          # manifests parse and agree
 node scripts/sync.mjs --check   # skills match production
 npx -y @anthropic-ai/claude-code plugin validate .
-npx -y @anthropic-ai/claude-code plugin validate plugins/corepilot
+npx -y @anthropic-ai/claude-code plugin validate plugins/corepilot-terminal
 ```
 
 CI runs them on every pull request (`Checks`). `main` takes changes only

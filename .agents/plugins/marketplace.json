@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "corepilot",
+      "name": "corepilot-terminal",
       "source": {
         "source": "local",
-        "path": "./plugins/corepilot"
+        "path": "./plugins/corepilot-terminal"
       },
       "policy": {
         "installation": "AVAILABLE",
