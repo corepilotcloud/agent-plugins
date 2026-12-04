@@ -6,11 +6,17 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
+  pull-requests: write
 
 concurrency:
   group: sync
   cancel-in-progress: false
+
+env:
+  BRANCH: sync/skills
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   sync:
@@ -23,17 +29,21 @@ jobs:
           node-version: 24
       - name: Copy the skills from production
         run: node scripts/sync.mjs
-      - name: Manifests parse and agree
-        run: node scripts/check.mjs
-      - name: Claude marketplace and plugins validate
+      - name: Open or update the pull request
         run: |
-          npx -y @anthropic-ai/claude-code plugin validate .
-          for dir in plugins/*/; do npx -y @anthropic-ai/claude-code plugin validate "$dir"; done
-      - name: Commit what changed
-        run: |
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then exit 0; fi
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Skills match production."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
           git add -A
           git commit -m "chore: sync skills from production"
-          git push
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number -q '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --title "chore: sync skills from production" \
+              --body "The skills production serves changed. \`scripts/sync.mjs\` copied them and bumped the version in every manifest. Review the skill diff, then merge."
+          fi
+          # A pull request the workflow token opens starts no workflow, so Checks is started by hand.
+          gh workflow run checks.yml --ref "$BRANCH"

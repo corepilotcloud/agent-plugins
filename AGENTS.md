@@ -44,7 +44,8 @@ npx -y @anthropic-ai/claude-code plugin validate plugins/corepilot
 ```
 
 CI runs them on every pull request (`Checks`). `main` takes changes only
-through a reviewed pull request, except the sync workflow's own commits.
+through a pull request Thomas approves, the daily sync's included: it opens
+`sync/skills` when production's skills changed.
 
 ## Rules
 
