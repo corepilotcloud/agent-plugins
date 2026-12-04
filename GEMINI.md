@@ -8,4 +8,4 @@ Before working in it, read the skill that fits the task:
 - `onboarding`: setting up a new business, importing its files, and moving it off another system.
 - `document-layouts`: a form's own printed layout.
 
-Writes made with `create`, `update` and `act` land as drafts or can be undone. `act_irreversibly` cannot be undone: confirm with the person before calling it.
+`create`, `update` and `act` change records inside CorePilot Terminal; `act` can also push a quote to the business's own AvSight, where it has one connected. `act_irreversibly` cancels, voids, deletes and emails customers and vendors, none of which can be undone: confirm with the person before calling it.
