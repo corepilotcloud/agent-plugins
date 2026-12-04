@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -23,12 +21,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Validate the manifests
-        run: for f in $(git ls-files '*.json'); do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
-      - name: Validate the Claude plugin
-        run: npx -y @anthropic-ai/claude-code plugin validate .
       - name: Copy the skills from production
         run: node scripts/sync.mjs
+      - name: Manifests parse and agree
+        run: node scripts/check.mjs
+      - name: Claude marketplace and plugins validate
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate .
+          for dir in plugins/*/; do npx -y @anthropic-ai/claude-code plugin validate "$dir"; done
       - name: Commit what changed
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then exit 0; fi

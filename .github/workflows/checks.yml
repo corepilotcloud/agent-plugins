@@ -1,0 +1,27 @@
+name: Checks
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Manifests parse and agree
+        run: node scripts/check.mjs
+      - name: Claude marketplace and plugins validate
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate .
+          for dir in plugins/*/; do npx -y @anthropic-ai/claude-code plugin validate "$dir"; done
+      - name: Skills match production
+        run: node scripts/sync.mjs --check
