@@ -15,11 +15,6 @@
       "actor_id": 11947131,
       "actor_type": "Team",
       "bypass_mode": "pull_request"
-    },
-    {
-      "actor_id": 15368,
-      "actor_type": "Integration",
-      "bypass_mode": "always"
     }
   ],
   "rules": [
