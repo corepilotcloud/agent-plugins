@@ -1,0 +1,11 @@
+{
+  "name": "corepilot",
+  "version": "1.0.0",
+  "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
+  "mcpServers": {
+    "corepilot": {
+      "httpUrl": "https://terminal.corepilot.ai/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

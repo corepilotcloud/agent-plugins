@@ -1,0 +1,49 @@
+{
+  "name": "corepilot",
+  "version": "1.0.0",
+  "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
+  "author": {
+    "name": "CorePilot",
+    "email": "support@corepilotcloud.com",
+    "url": "https://corepilot.ai"
+  },
+  "homepage": "https://terminal.corepilot.ai/llms.txt",
+  "repository": "https://github.com/corepilotcloud/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "erp",
+    "aviation",
+    "aftermarket",
+    "mro",
+    "parts",
+    "inventory",
+    "quotes",
+    "sales-orders",
+    "purchasing",
+    "repair-orders"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CorePilot",
+    "shortDescription": "Quotes, orders, inventory and onboarding in CorePilot",
+    "longDescription": "Work in CorePilot, the ERP for the aviation aftermarket. Find a quote, order or part by name or number, read what it holds and what can happen next, draft quotes and orders for a person to send, and onboard a business by turning its own spreadsheets and exports into imports. Every call runs as the person who connected, with their seat's permissions.",
+    "developerName": "CorePilot",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://corepilot.ai",
+    "privacyPolicyURL": "https://corepilot.ai/privacy",
+    "termsOfServiceURL": "https://corepilot.ai/terms",
+    "defaultPrompt": [
+      "What's left to set up in our CorePilot account?",
+      "Which sales orders ship this week?",
+      "Import this parts spreadsheet into CorePilot"
+    ],
+    "brandColor": "#111928",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.png"
+  }
+}

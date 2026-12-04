@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "corepilot": {
+      "type": "http",
+      "url": "https://terminal.corepilot.ai/mcp"
+    }
+  }
+}

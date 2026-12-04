@@ -1,0 +1,7 @@
+[
+  {
+    "plugin": "corepilot",
+    "origin": "https://terminal.corepilot.ai",
+    "gemini": true
+  }
+]

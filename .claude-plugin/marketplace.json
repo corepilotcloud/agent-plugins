@@ -1,0 +1,38 @@
+{
+  "name": "corepilot",
+  "owner": {
+    "name": "CorePilot",
+    "email": "support@corepilotcloud.com",
+    "url": "https://corepilot.ai"
+  },
+  "description": "CorePilot's plugins for AI agents.",
+  "plugins": [
+    {
+      "name": "corepilot",
+      "source": "./plugins/corepilot",
+      "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
+      "version": "1.0.0",
+      "author": {
+        "name": "CorePilot",
+        "email": "support@corepilotcloud.com",
+        "url": "https://corepilot.ai"
+      },
+      "homepage": "https://terminal.corepilot.ai/llms.txt",
+      "repository": "https://github.com/corepilotcloud/agent-plugins",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "erp",
+        "aviation",
+        "aftermarket",
+        "mro",
+        "parts",
+        "inventory",
+        "quotes",
+        "sales-orders",
+        "purchasing",
+        "repair-orders"
+      ]
+    }
+  ]
+}

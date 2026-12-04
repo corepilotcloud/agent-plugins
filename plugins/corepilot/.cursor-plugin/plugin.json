@@ -1,0 +1,26 @@
+{
+  "name": "corepilot",
+  "displayName": "CorePilot",
+  "version": "1.0.0",
+  "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
+  "author": {
+    "name": "CorePilot",
+    "email": "support@corepilotcloud.com",
+    "url": "https://corepilot.ai"
+  },
+  "license": "MIT",
+  "keywords": [
+    "erp",
+    "aviation",
+    "aftermarket",
+    "mro",
+    "parts",
+    "inventory",
+    "quotes",
+    "sales-orders",
+    "purchasing",
+    "repair-orders"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}
