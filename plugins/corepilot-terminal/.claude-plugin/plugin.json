@@ -1,5 +1,6 @@
 {
   "name": "corepilot-terminal",
+  "displayName": "CorePilot Terminal",
   "description": "Work in CorePilot Terminal, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
   "version": "1.0.0",
   "author": {
@@ -8,7 +9,10 @@
     "url": "https://corepilot.ai"
   },
   "homepage": "https://terminal.corepilot.ai/llms.txt",
+  "documentationUrl": "https://terminal.corepilot.ai/llms.txt",
+  "supportUrl": "https://corepilot.ai/contact",
   "privacyPolicyUrl": "https://corepilot.ai/privacy",
+  "termsOfServiceUrl": "https://corepilot.ai/terms",
   "repository": "https://github.com/corepilotcloud/agent-plugins",
   "license": "MIT",
   "icon": "./assets/logo.svg",
