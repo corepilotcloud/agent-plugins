@@ -1,9 +1,9 @@
 {
-  "name": "corepilot",
+  "name": "corepilot-terminal",
   "version": "1.0.0",
-  "description": "Work in CorePilot, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
+  "description": "Work in CorePilot Terminal, the ERP for the aviation aftermarket: find and read quotes, orders, invoices, parts, inventory and companies, draft and change them, and onboard a business from its own spreadsheets.",
   "mcpServers": {
-    "corepilot": {
+    "corepilot-terminal": {
       "httpUrl": "https://terminal.corepilot.ai/mcp"
     }
   },

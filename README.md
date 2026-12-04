@@ -2,7 +2,7 @@
 
 Plugins that let AI agents work in [CorePilot](https://corepilot.ai), the ERP for the aviation aftermarket. Each plugin connects an agent to a CorePilot product's MCP server and gives it skills: how the product works and how to do a job in it well.
 
-## The CorePilot plugin
+## The CorePilot Terminal plugin
 
 Connects to `https://terminal.corepilot.ai/mcp`. The first time you use it, you sign in to CorePilot and pick which account the agent works in. It acts as you, with your seat's permissions.
 
@@ -16,9 +16,9 @@ Connects to `https://terminal.corepilot.ai/mcp`. The first time you use it, you 
 
 | Agent | How |
 | --- | --- |
-| Claude Code | `/plugin marketplace add corepilotcloud/agent-plugins`, then `/plugin install corepilot@corepilot` |
-| Codex | `codex plugin marketplace add corepilotcloud/agent-plugins`, then install CorePilot from the plugin directory |
-| Cursor | Add `corepilotcloud/agent-plugins` as a plugin marketplace, then install CorePilot |
+| Claude Code | `/plugin marketplace add corepilotcloud/agent-plugins`, then `/plugin install corepilot-terminal@corepilot` |
+| Codex | `codex plugin marketplace add corepilotcloud/agent-plugins`, then install CorePilot Terminal from the plugin directory |
+| Cursor | Add `corepilotcloud/agent-plugins` as a plugin marketplace, then install CorePilot Terminal |
 | Gemini CLI | `gemini extensions install https://github.com/corepilotcloud/agent-plugins` |
 | Any MCP client | Add `https://terminal.corepilot.ai/mcp` as a remote MCP server; the skills are at [`/.well-known/agent-skills/index.json`](https://terminal.corepilot.ai/.well-known/agent-skills/index.json) |
 

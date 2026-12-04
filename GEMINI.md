@@ -1,6 +1,6 @@
-# CorePilot
+# CorePilot Terminal
 
-The `corepilot` MCP server is CorePilot, the ERP for the aviation aftermarket: quotes, orders, shipping, invoices, purchasing, repair, inventory, accounting and the rosters behind them. Every call acts as the person who signed in, with their seat's permissions.
+The `corepilot-terminal` MCP server is CorePilot Terminal, the ERP for the aviation aftermarket: quotes, orders, shipping, invoices, purchasing, repair, inventory, accounting and the rosters behind them. Every call acts as the person who signed in, with their seat's permissions.
 
 Before working in it, read the skill that fits the task:
 
