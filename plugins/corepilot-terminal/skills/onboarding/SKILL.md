@@ -64,7 +64,7 @@ A plain import brings over what the business has now. To bring its history and k
 
 A business leaving AvSight has a migration of its own (`avsight_migration`): use it, not imports. One leaving CorePilot Legacy is moved by CorePilot: tell the person to ask.
 
-A migration is a cut-over, not a parallel run: load everything, then for each family state the old system's own count and totals on the migration (`PATCH /api/v1/migrations/{uuid}/comparisons/{family}` with `source_count` and `source_totals`; `get` type `migration` shows each family's comparison beside what came over), and when every family matches, `act_irreversibly` `switch_system_of_record`. That is the moment CorePilot becomes the business's system: plan it with the person for a quiet day, and confirm before calling it. It is refused while an import is still running, has problems, or a comparison doesn't match.
+A migration is a cut-over, not a parallel run: load everything, then for each family state the old system's own count and totals on the migration (`PATCH /api/v1/migrations/{uuid}/comparisons/{family}` with `source_count` and `totals`, each a `total`, its `currency_code` and the `source` figure; `get` type `migration` shows each family's comparison beside what came over), and when every family matches, `act_irreversibly` `switch_system_of_record`. That is the moment CorePilot becomes the business's system: plan it with the person for a quiet day, and confirm before calling it. It is refused while an import is still running, has problems, or a comparison doesn't match.
 
 ## What to ask CorePilot for
 
