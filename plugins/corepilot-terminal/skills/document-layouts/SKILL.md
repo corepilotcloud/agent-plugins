@@ -8,7 +8,7 @@ metadata:
 
 # Writing a form's layout
 
-Every form CorePilot prints (`describe` with type `document_template` lists them, each addressed by its form: `customer_quote`, `invoice`, `purchase_order`, …) prints on our standard layout unless its `layout_source` holds a [Typst](https://typst.app/docs/) layout of its own. The layout is code: it reads the record it prints off as JSON and lays out the page. Writing one asks for the `settings:manage` grant, an owner's or an admin's, and for the tenant's Custom layouts module: without it, changing a layout, previewing an unsaved one, a check and restoring a version that has one are refused (403 `not_entitled`), while the form's other settings still save and publish, and a layout already published keeps printing. Connecting a client is the `corepilot` skill's.
+Every form CorePilot prints (`describe` with type `document_template` lists them, each addressed by its form: `customer_quote`, `invoice`, `purchase_order`, …) prints on our standard layout unless its `layout_source` holds a Typst layout of its own. The layout is code: it reads the record it prints off as JSON and lays out the page. Writing one asks for the `settings:manage` grant, an owner's or an admin's, and for the tenant's Custom layouts module: without it, changing a layout, previewing an unsaved one, a check and restoring a version that has one are refused (403 `not_entitled`), while the form's other settings still save and publish, and a layout already published keeps printing. Connecting a client is the `corepilot` skill's.
 
 ## The loop
 

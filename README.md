@@ -26,6 +26,6 @@ Its tools read, create and change records, and can also email documents to your 
 
 ## How this repository is made
 
-Nothing here is edited by hand. The skills are copied from what each product publishes at `/.well-known/agent-skills/index.json`, each checked against the index's sha256 digest, by `scripts/sync.mjs`. A daily workflow runs it and commits any change, bumping the plugin's version in every manifest. To change a skill, change it in the product.
+Nothing here is edited by hand. The skills are copied from what each product publishes at `/.well-known/agent-skills/index.json`, each checked against the index's sha256 digest, by `scripts/sync.mjs`, which also copies in every guide and reference page a skill links to, so a skill never sends the agent to the web for its instructions. A daily workflow runs it and commits any change, bumping the plugin's version in every manifest. To change a skill, change it in the product.
 
 Questions: support@corepilotcloud.com.
