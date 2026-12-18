@@ -4,6 +4,16 @@ Work in [CorePilot Terminal](https://corepilot.ai), the ERP for the aviation aft
 
 The plugin connects to CorePilot's MCP server at `https://terminal.corepilot.ai/mcp`. The first time you use it, you sign in to CorePilot and pick which account the agent works in. Every call runs as you, with your seat's permissions: the agent can do what you could do in CorePilot, and nothing more.
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install corepilot-terminal --marketplace corepilotcloud/agent-plugins
+```
+
+For Codex, Cursor, Gemini CLI or any MCP client, see the [repository's README](../../README.md#install).
+
 ## What the tools can do
 
 The server has nine tools. Each one says whether it only reads, changes records, or cannot be undone.
