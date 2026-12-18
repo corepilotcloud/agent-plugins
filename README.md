@@ -6,6 +6,8 @@ Plugins that let AI agents work in [CorePilot](https://corepilot.ai), the ERP fo
 
 Connects to `https://terminal.corepilot.ai/mcp`. The first time you use it, you sign in to CorePilot and pick which account the agent works in. It acts as you, with your seat's permissions.
 
+Its tools read, create and change records, and can also email documents to your customers and vendors, invite people to your account, and cancel, void or delete records. The tools that cannot be undone are kept in one tool marked destructive, and nothing moves money. [What the tools can do](plugins/corepilot-terminal/README.md#what-the-tools-can-do) lists each one.
+
 | Skill | Teaches the agent |
 | --- | --- |
 | `corepilot` | How to find, read, draft, change and act on quotes, orders, invoices, parts, inventory and companies |
