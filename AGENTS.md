@@ -11,7 +11,11 @@ committed here is read by customers and by every directory that lists us.
   product serves at `/.well-known/agent-skills/index.json`, checked against
   the index's sha256 digest. Change a skill in the product
   (`corepilotcloud/corepilot`, `public/.well-known/agent-skills/`); the daily
-  `Sync skills` workflow brings it here once it is deployed.
+  `Sync skills` workflow brings it here once it is deployed. Every page on
+  the product a skill links to (a guide, an import reference) is copied into
+  the skill's `references/` and linked there, because a plugin's skill must
+  not send the agent to fetch instructions from a server (Anthropic's
+  directory policy, 2.F); a link to anything else keeps only its words.
 - **Versions are bumped by the sync**, in every manifest at once. Never bump
   one by hand.
 - **Manifests are written by hand** and must agree: a plugin's `name`,

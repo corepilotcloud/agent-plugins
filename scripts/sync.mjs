@@ -9,7 +9,7 @@
 
 import { createHash } from "node:crypto"
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
-import { dirname, join } from "node:path"
+import { dirname, join, posix } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -39,6 +39,7 @@ if (check && drift) {
 
 async function fetchSkills(origin) {
   const index = await getJson(new URL("/.well-known/agent-skills/index.json", origin))
+  const names = new Set(index.skills.map((skill) => skill.name))
 
   return Promise.all(index.skills.map(async (skill) => {
     if (skill.type !== "skill-md") throw new Error(`${skill.name}: unsupported type ${skill.type}`)
@@ -47,13 +48,49 @@ async function fetchSkills(origin) {
     const digest = `sha256:${createHash("sha256").update(body).digest("hex")}`
     if (digest !== skill.digest) throw new Error(`${skill.name}: digest ${digest} does not match the index's ${skill.digest}`)
 
-    return { name: skill.name, body: absoluteLinks(body, origin) }
+    return { name: skill.name, files: await bundle(body, origin, names) }
   }))
 }
 
-// A skill's root-relative links point at the server that published it.
-function absoluteLinks(markdown, origin) {
-  return markdown.replace(/\]\((\/[^)\s]*)\)/g, (_, path) => `](${new URL(path, origin)})`)
+// A plugin's skill never sends the agent to fetch instructions from a server
+// (Anthropic's directory policy, 2.F), so every page a skill links to on the
+// server that published it travels inside the skill, under references/, and
+// so does every page those link to. A link to another skill points at its
+// folder beside this one. Any other link (a page that isn't markdown, another
+// site) keeps its words and loses its target.
+async function bundle(body, origin, names) {
+  const files = { "SKILL.md": null }
+  const pages = new Map()
+  const queue = []
+
+  const rewrite = (markdown, from) => markdown.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (link, image, label, target) => {
+    if (image || target.startsWith("#")) return link
+
+    const [path, fragment] = target.split("#")
+    const skill = path.match(/^\/\.well-known\/agent-skills\/([^/]+)\/SKILL\.md$/)?.[1]
+    const local = skill && names.has(skill) ? `../${skill}/SKILL.md` : bundled(path)
+    if (!local) return label
+
+    if (!skill && !pages.has(path)) {
+      pages.set(path, local)
+      queue.push(path)
+    }
+    return `[${label}](${posix.relative(posix.dirname(from), local) || local}${fragment ? `#${fragment}` : ""})`
+  })
+
+  files["SKILL.md"] = rewrite(body, "SKILL.md")
+  while (queue.length) {
+    const path = queue.shift()
+    files[pages.get(path)] = rewrite(await getText(new URL(path, origin)), pages.get(path))
+  }
+  return files
+}
+
+// Where a server page lives inside the skill, or null when it isn't one to carry.
+function bundled(path) {
+  if (!path.startsWith("/") || path === "/llms-full.txt") return null
+  if (path === "/problems") return "references/problems.md"
+  return path.endsWith(".md") ? `references${path}` : null
 }
 
 async function writeSkills(dir, skills) {
@@ -68,14 +105,27 @@ async function writeSkills(dir, skills) {
   }
 
   for (const skill of skills) {
-    const file = join(dir, skill.name, "SKILL.md")
-    const current = await readFile(file, "utf8").catch(() => null)
-    if (current === skill.body) continue
+    const skillDir = join(dir, skill.name)
+    const present = await readdir(skillDir, { recursive: true, withFileTypes: true }).catch(() => [])
 
-    changed = true
-    if (!check) {
-      await mkdir(dirname(file), { recursive: true })
-      await writeFile(file, skill.body)
+    for (const entry of present) {
+      const file = posix.join(posix.relative(skillDir, entry.parentPath).split("\\").join("/"), entry.name)
+      if (entry.isFile() && !(file in skill.files)) {
+        changed = true
+        if (!check) await rm(join(skillDir, file))
+      }
+    }
+
+    for (const [file, body] of Object.entries(skill.files)) {
+      const path = join(skillDir, file)
+      const current = await readFile(path, "utf8").catch(() => null)
+      if (current === body) continue
+
+      changed = true
+      if (!check) {
+        await mkdir(dirname(path), { recursive: true })
+        await writeFile(path, body)
+      }
     }
   }
 

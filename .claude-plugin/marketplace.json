@@ -11,7 +11,7 @@
       "name": "corepilot-terminal",
       "source": "./plugins/corepilot-terminal",
       "description": "Work in CorePilot Terminal, the ERP for the aviation aftermarket, as you and with your seat's permissions: find, read, create and change quotes, orders, invoices, parts, inventory and companies; email documents to customers and vendors; invite people; cancel, void and delete records; and onboard a business from its own spreadsheets.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "CorePilot",
         "email": "support@corepilotcloud.com",

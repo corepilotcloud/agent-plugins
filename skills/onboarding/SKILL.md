@@ -8,7 +8,7 @@ metadata:
 
 # Onboarding a business
 
-This skill is the order and the judgment; the [`corepilot`](https://terminal.corepilot.ai/.well-known/agent-skills/corepilot/SKILL.md) skill is how the tools work, and [import formats](https://terminal.corepilot.ai/llms/import_formats.md) is every column of every import. Read both before the first write.
+This skill is the order and the judgment; the [`corepilot`](../corepilot/SKILL.md) skill is how the tools work, and [import formats](references/llms/import_formats.md) is every column of every import. Read both before the first write.
 
 You act as the person who connected you, with their seat's grants. Setting up the account asks for `settings:manage` (an owner or an admin); imports ask for `data:import` and the write grant of what they bring in (`catalog:write` for parts, companies and contacts, `inventory:write` for inventory); bringing history over asks for `data:migrate`. A refusal names the grant missing: tell the person who in their business can give it.
 
