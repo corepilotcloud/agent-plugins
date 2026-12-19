@@ -1302,6 +1302,8 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` |  |
 | `allocation` | Allocation | string | no |  | `allocation_id`, `reservation` |  |
 | `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_shipped` | `1` |
+| `unit_cost` | Unit cost | money | no |  | `acquisition_cost`, `cost`, `cost_per_unit` |  |
+| `unit_repair_cost` | Unit repair cost | money | no |  | `repair_cost` |  |
 | `shipped_on` | Shipped on | date | no |  | `ship_date`, `shipped`, `date_shipped` | `2024-03-20` |
 | `number` | Shipment number | integer | no |  | `shipment_number`, `release_number` | `5001` |
 | `tracking_number` | Tracking number | string | no |  | `tracking` | `1Z999AA10123456784` |
@@ -1323,8 +1325,10 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_system` | System | string | no |  | `source_system` |  |
 
 - `shipment_line`: keys the shipment's line the row is, so one order line may ship on several, and a rerun naming another allocation stages that one in its place
-- `inventory_line`: the ID in the same system of the unit on hand an open shipment stages; blank for what shipped, which arrives with the shipment
+- `inventory_line`: the ID in the same system of the unit on hand an open shipment stages; for what shipped, the line it shipped from, which ships with its serial and trace, else blank for a unit that arrives with the shipment
 - `allocation`: the ID in the same system of the allocation an open shipment stages, where the line holds several of one unit
+- `unit_cost`: what each unit that shipped cost; blank for none
+- `unit_repair_cost`: what was spent repairing each unit that shipped; blank for none
 - `shipped_on`: blank for a shipment that hasn't gone out, which stays open
 - `priority`: blank takes the order's
 - `ship_to_street`: blank ships to the order's ship-to
