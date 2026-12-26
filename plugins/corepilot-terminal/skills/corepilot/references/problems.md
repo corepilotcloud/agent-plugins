@@ -17,7 +17,9 @@ Every refusal is RFC 9457 `application/problem+json`; its `type` is one of these
 - `user_terms_owed` (403): The browser's login has not accepted the latest major version of the user terms; a token never meets it
 - `account_terms_owed` (403): The browser's seat is an owner's, and the account has not accepted the latest major version of its terms; a token never meets it
 - `password_confirmation_required` (403): The browser's password was last confirmed more than two hours ago, or not since it signed in by a sign-in link
+- `scan_lapsed` (403): The `Employee-Scan` token is unknown or more than ten minutes old, or the employee's PIN or standing changed since
 - `not_entitled` (403): The tenant has no entitlement to a module the request needs, or the module is suspended and refuses writes: the module a whole family belongs to, or one that owns part of what an operation is asked, like a document template's own layout
+- `website_off` (403): The website the key is for is off, so the Commerce API answers it nothing
 - `not_found` (404): No record with that uuid or handle is in this tenant, or no operation answers that path
 - `not_acceptable` (406): `Accept` asked for something other than JSON
 - `not_allowed` (409): The record's state refuses this write or verb, or a roster row other records use cannot be deleted

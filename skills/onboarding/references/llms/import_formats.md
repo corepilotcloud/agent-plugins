@@ -6,7 +6,7 @@ An import's rows arrive on `POST /imports` as a file (`.xlsx`, `.xls`, `.csv`, `
 
 ## References
 
-A column with a Reference finds its record by the name or code the record goes by, in any case. One whose Reference says "or its ID in another system" (a manufacturer, a classification, a product line, a unit of measure, an applicability, a marketplace, a company, a payment term, a freight term, a ship via, a carrier, a segment, an account owner, a contact role, a facility, a ledger account, a part, a condition, an inventory code, a warehouse, a bin, a protection reason, a rejection reason, a lead time, a repair service, a work order template, a skill, an employee, a publication, a work station, a work order gate, a removal priority, a supply status, a disposition, an inspection compliance, an NDT quantity status, a contact, a buyer, a salesperson, a lost reason, a charge, a no quote reason, a sales order, a sales order line, a purchase order line, a repair order line, a purchase order, a repair order, a shipment, an assignee, a return reason, a customer return, a member, and an organization) first finds the record by its ID in the system the row's IDs come from: the import's `external_system` option, or the row's own `external_system` where the type takes one. A value that finds nothing is a problem, unless the column adds the record when missing or the import's `value_mappings` match it to one or leave it blank.
+A column with a Reference finds its record by the name or code the record goes by, in any case. One whose Reference says "or its ID in another system" (a manufacturer, a classification, a product line, a unit of measure, an applicability, a marketplace, a company, a payment term, a freight term, a ship via, a carrier, a segment, an account owner, a contact role, a facility, a ledger account, a part, a condition, an inventory code, a warehouse, a bin, a protection reason, a rejection reason, a lead time, a repair service, a work order template, a skill, an employee, a publication, a work station, a work order gate, a removal priority, a supply status, a disposition, an inspection compliance, an NDT quantity status, a contact, a buyer, a salesperson, a lost reason, a charge, a no quote reason, a sales order, a sales order line, a purchase order line, a repair order line, a member, a purchase order, a repair order, a shipment, a shipment line, an assignee, a return reason, a customer return, a customer return line, and an organization) first finds the record by its ID in the system the row's IDs come from: the import's `external_system` option, or the row's own `external_system` where the type takes one. A value that finds nothing is a problem, unless the column adds the record when missing or the import's `value_mappings` match it to one or leave it blank.
 
 ## Source fields
 
@@ -45,6 +45,7 @@ In an import that doesn't migrate, a blank cell leaves the record's value as it 
 | `hot` | Hot part | boolean | no |  | `hot_part` |  |
 | `pma` | PMA | boolean | no |  | `pma_part`, `pma_material` |  |
 | `tool` | Tool | boolean | no |  |  |  |
+| `tool_kit` | Tool kit | boolean | no |  |  |  |
 | `weight` | Weight | decimal | no |  | `net_weight` |  |
 | `weight_unit` | Weight unit | string | no | a unit of measure, or its ID in another system | `weight_units` |  |
 | `length` | Length | decimal | no |  |  |  |
@@ -560,7 +561,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `copies` | Copies to work orders | list | no |  | `copy_from_template_to_work_order`, `copies_to_work_order` |  |
 | `version` | Version | string | no |  | `exported_version` |  |
 
-- `copies` takes any of `Header`, `Tasks`, `Work instructions`, `Materials`, `Publications`, `Files` or `None`, separated by `;`, `,` or `|`
+- `copies` takes any of `Header`, `Tasks`, `Work instructions`, `Materials`, `Tools`, `Publications`, `Files` or `None`, separated by `;`, `,` or `|`
 
 ```jsonl
 {"part_number":"CFM56-3-BLADE","repair_service":"Overhaul","active":"yes"}
@@ -580,6 +581,8 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `sequence` | Sequence | integer | no |  | `seq`, `step`, `task_number` | `10` |
 | `name` | Name | string | yes |  | `task`, `task_name`, `title` | `Disassemble and clean` |
 | `instructions` | Instructions | string | no |  | `description`, `details` | `Per the CMM, section 3` |
+| `internal_notes` | Internal notes | string | no |  | `notes`, `internal_comments` |  |
+| `external_notes` | External notes | string | no |  | `external_comments` |  |
 | `task_type` | Task type | string | no |  | `type` | `Routine` |
 | `work_scope` | Work scope | string | no |  | `scope` | `Repair` |
 | `billing_type` | Billing type | string | no |  | `billing` | `Required` |
@@ -587,6 +590,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `parent` | Parent | integer | no |  | `parent_sequence`, `parent_task` |  |
 | `skill` | Skill | list | no | a skill, or its ID in another system | `skills` | `Airframe Mechanic` |
 | `estimated_hours` | Estimated hours | string | no |  | `hours`, `est_hours` | `2.5` |
+| `multiplied_by_quantity_to_repair` | Multiplied by quantity to repair | string | no |  | `hours_multiplied` |  |
 | `bill_rate` | Bill rate | string | no |  | `skill_rate`, `bill_rates`, `skill_rates` | `95.00` |
 | `burden_rate` | Burden rate | string | no |  | `burden_rates` | `42.00` |
 | `assigned_to` | Assigned to | string | no | an employee, or its ID in another system | `assignee`, `technician` |  |
@@ -595,6 +599,8 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `revision` | Revision | string | no |  | `publication_revision`, `rev` |  |
 | `work_station` | Work station | string | no | a work station, or its ID in another system | `station` | `WB-1` |
 | `gate` | Gate | string | no | a work order gate, or its ID in another system | `toll_gate` | `Teardown` |
+| `planned_start_on` | Planned start | date | no |  | `planned_start`, `start_date` | `2026-03-02` |
+| `planned_end_on` | Planned end | date | no |  | `planned_end`, `end_date` | `2026-03-04` |
 | `independent_inspection` | Independent inspection | boolean | no |  | `rii` | `no` |
 | `inspection_required` | Inspection required | boolean | no |  | `inspection` | `no` |
 | `second_inspection_required` | Second inspection required | boolean | no |  | `second_inspection` | `no` |
@@ -639,7 +645,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `misc_billing_type` takes `Fixed price`, `Cost markup or discount` or `Price markup or discount`
 
 ```jsonl
-{"sequence":"10","name":"Disassemble and clean","instructions":"Per the CMM, section 3","task_type":"Routine","work_scope":"Repair","billing_type":"Required","summary":"no","skill":"Airframe Mechanic","estimated_hours":"2.5","bill_rate":"95.00","burden_rate":"42.00","publication":"CMM 72-31-05","work_station":"WB-1","gate":"Teardown","independent_inspection":"no","inspection_required":"no","second_inspection_required":"no","inspect_only":"no","der_repair":"no","output_type":"Detail itemized","flat_rate_price":"1250.00"}
+{"sequence":"10","name":"Disassemble and clean","instructions":"Per the CMM, section 3","task_type":"Routine","work_scope":"Repair","billing_type":"Required","summary":"no","skill":"Airframe Mechanic","estimated_hours":"2.5","bill_rate":"95.00","burden_rate":"42.00","publication":"CMM 72-31-05","work_station":"WB-1","gate":"Teardown","planned_start_on":"2026-03-02","planned_end_on":"2026-03-04","independent_inspection":"no","inspection_required":"no","second_inspection_required":"no","inspect_only":"no","der_repair":"no","output_type":"Detail itemized","flat_rate_price":"1250.00"}
 ```
 
 ## Work instructions
@@ -744,6 +750,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `parent` | Parent | integer | no |  | `parent_sequence`, `parent_task` |  |
 | `skill` | Skill | list | no | a skill, or its ID in another system | `skills` | `Airframe Mechanic` |
 | `estimated_hours` | Estimated hours | string | no |  | `hours`, `est_hours` | `2.5` |
+| `multiplied_by_quantity_to_repair` | Multiplied by quantity to repair | string | no |  | `hours_multiplied` |  |
 | `publication` | Publication | string | no | a publication, or its ID in another system | `manual` | `CMM 72-31-05` |
 | `work_station` | Work station | string | no | a work station, or its ID in another system | `station` | `WB-1` |
 | `gate` | Gate | string | no | a work order gate, or its ID in another system | `toll_gate` | `Teardown` |
@@ -958,7 +965,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `comment` | Customer comment | string | no |  | `comments`, `customer_comment`, `notes`, `note`, `remarks` |  |
 | `alternates` | Alternates | list | no |  | `alternate`, `alternate_part_numbers`, `alternate_pn`, `alt` |  |
 
-- `condition`: our condition codes or names, or the customer's own, as a request reads them; a word neither knows is kept as written
+- `condition`: your condition codes or names, or the customer's own, as a request reads them; a word neither knows is kept as written
 
 ```jsonl
 {"part_number":"CFM56-3-BLADE","description":"HPT blade","quantity":"2","condition":"OH","need_by":"2026-12-01"}
@@ -982,7 +989,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_notes` | Notes to vendor | string | no |  | `notes`, `note`, `remarks`, `comments` |  |
 | `internal_notes` | Internal notes | string | no |  | `internal_note` |  |
 
-- `condition`: our condition codes or names, several to a cell; a word we don't carry is kept in the line's description
+- `condition`: your condition codes or names, several to a cell; any other word is kept in the line's description
 
 ```jsonl
 {"part_number":"CFM56-3-BLADE","description":"HPT blade","quantity":"2","condition":"OH","need_by":"2026-12-01"}
@@ -1183,6 +1190,11 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `bill_to_country` | Bill-to country | string | no | a country | `billing_country` |  |
 | `drop_ship_company` | Drop ship company | string | no | a company, or its ID in another system | `dropship_to_account`, `drop_ship_to` |  |
 | `drop_ship_address` | Drop ship address | string | no |  | `dropship_site`, `drop_ship_site` |  |
+| `drop_ship_street` | Drop ship street | string | no |  | `dropship_street` |  |
+| `drop_ship_city` | Drop ship city | string | no |  | `drop_ship_city` |  |
+| `drop_ship_region` | Drop ship state or region | string | no |  | `drop_ship_state`, `drop_ship_state` |  |
+| `drop_ship_postal_code` | Drop ship postal code | string | no |  | `drop_ship_zip`, `drop_ship_postal_code` |  |
+| `drop_ship_country` | Drop ship country | string | no | a country | `drop_ship_country` |  |
 | `drop_ship_attn` | Drop-ship attn | string | no |  | `dropship_attn` |  |
 | `drop_ship_email_address` | Drop ship email address | string | no |  | `drop_ship_email` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
@@ -1195,6 +1207,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `customer_quote`: its ID in the row's system, else its number (CQ-12) or uuid; one of the order's customer
 - `drop_ship_company`: naming it, or a drop-ship address, makes the order a drop ship
 - `drop_ship_address`: a company address by its ID in the row's system, else its uuid
+- `drop_ship_street`: an address typed out, where no drop-ship address is named; its drop-ship company is named beside it
 
 - `status` takes `Open`, `Closed` or `Cancelled`
 - `billing_party` takes `Prepaid`, `Bill recipient`, `Bill third party`, `Collect` or `Prepaid & add`
@@ -1235,6 +1248,10 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `core_disposition` | Core disposition | string | no |  |  |  |
 | `return_disposition` | Return disposition | string | no |  | `inventory_disposition` |  |
 | `core_repair_nte` | Core repair NTE | money | no |  | `repair_nte`, `core_repair_limit`, `core_repair_not_to_exceed` |  |
+| `repair_service` | Repair service | string | no | a repair service, or its ID in another system | `service`, `work_requested` |  |
+| `non_oem_allowance` | Non-OEM allowed | string | no |  | `non_oem`, `allowance` |  |
+| `expected_customer_unit_condition` | Expected unit condition | string | no | a condition, or its ID in another system | `expected_unit_condition`, `customer_unit_condition` |  |
+| `expected_customer_unit_serial` | Expected unit serial | string | no |  | `expected_unit_serial`, `expected_unit_serial_number`, `customer_unit_serial`, `customer_unit_serial_number` |  |
 | `customer_quote_line` | Quote line | string | no |  | `quote_line`, `quote_line_id`, `quote_line_number` |  |
 | `priority` | Priority | string | no |  | `urgency` |  |
 | `promised_on` | Promised on | date | no |  | `promised_date`, `promise_date` |  |
@@ -1247,13 +1264,16 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 
 - `part_number`: required unless the row names a `charge`, and refused beside one
 - `charge`: required unless the row names a `part_number`, and refused beside one
+- `quantity`: in a migration, 0 removes the line its ID names
 - `expected_core_part`: as the customer's core is marked, which needn't be in the catalog
+- `repair_service`: what a repair line's customer unit is sent for
 - `customer_quote_line`: its ID in the row's system, else its uuid; a line of the quote the order was cut from
 
-- `request_type` takes `Outright` or `Exchange`
+- `request_type` takes `Outright`, `Exchange` or `Repair`
 - `exchange_type` takes `Cost plus` or `Flat rate`
 - `core_disposition` takes `Overhaul`, `Repair to serviceable` or `Receive as-is`
 - `return_disposition` takes `Return to inventory` or `Return to exchange vendor`
+- `non_oem_allowance` takes `OEM only`, `PMA parts`, `DER repairs` or `PMA parts and DER repairs`
 - `priority` takes `Low`, `Routine`, `High` or `AOG`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
@@ -1280,7 +1300,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_system` | System | string | no |  | `source_system` |  |
 
 - `inventory_line`: the ID in the same system of the unit on hand it allocates from; or name a purchase or repair order line instead
-- `quantity`: what it holds now, less anything already shipped
+- `quantity`: what it holds now, less anything already shipped; 0 removes the allocation
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
 
@@ -1305,6 +1325,10 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `unit_cost` | Unit cost | money | no |  | `acquisition_cost`, `cost`, `cost_per_unit` |  |
 | `unit_repair_cost` | Unit repair cost | money | no |  | `repair_cost` |  |
 | `shipped_on` | Shipped on | date | no |  | `ship_date`, `shipped`, `date_shipped` | `2024-03-20` |
+| `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
+| `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
+| `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
+| `cancelled` | Cancelled | boolean | no |  | `canceled`, `is_cancelled` |  |
 | `number` | Shipment number | integer | no |  | `shipment_number`, `release_number` | `5001` |
 | `tracking_number` | Tracking number | string | no |  | `tracking` | `1Z999AA10123456784` |
 | `warehouse` | Warehouse | string | no | a warehouse, or its ID in another system | `shipped_from`, `whse` |  |
@@ -1330,6 +1354,10 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `unit_cost`: what each unit that shipped cost; blank for none
 - `unit_repair_cost`: what was spent repairing each unit that shipped; blank for none
 - `shipped_on`: blank for a shipment that hasn't gone out, which stays open
+- `shipped_at`: the date and time it went out, with its offset, on the day Shipped on gives; blank ships it on that day
+- `shipped_by`: who shipped it, by their name in that system, kept as written; blank for nobody named
+- `shipped_by_member`: the member who shipped it, by name or email address, which the shipment credits in place of Shipped by
+- `cancelled`: yes cancels an open shipment an earlier import brought over
 - `priority`: blank takes the order's
 - `ship_to_street`: blank ships to the order's ship-to
 - `ship_to_attn`: the person the shipment goes to
@@ -1371,6 +1399,11 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `inventory` | Inventory code | string | no | an inventory code, or its ID in another system | `owner_code`, `inventory_code` |  |
 | `drop_ship_company` | Drop ship company | string | no | a company, or its ID in another system | `dropship_to_account`, `drop_ship_to` |  |
 | `drop_ship_address` | Drop ship address | string | no |  | `dropship_site`, `drop_ship_site` |  |
+| `drop_ship_street` | Drop ship street | string | no |  | `dropship_street` |  |
+| `drop_ship_city` | Drop ship city | string | no |  | `drop_ship_city` |  |
+| `drop_ship_region` | Drop ship state or region | string | no |  | `drop_ship_state`, `drop_ship_state` |  |
+| `drop_ship_postal_code` | Drop ship postal code | string | no |  | `drop_ship_zip`, `drop_ship_postal_code` |  |
+| `drop_ship_country` | Drop ship country | string | no | a country | `drop_ship_country` |  |
 | `drop_ship_attn` | Drop-ship attn | string | no |  | `dropship_attn` |  |
 | `drop_ship_email_address` | Drop ship email address | string | no |  | `drop_ship_email` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
@@ -1382,6 +1415,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `inventory`: a consignment's, naming whose inventory it receives into; blank for parts you buy
 - `drop_ship_company`: naming it, or a drop-ship address, makes the order a drop ship
 - `drop_ship_address`: a company address by its ID in the row's system, else its uuid
+- `drop_ship_street`: an address typed out, where no drop-ship address is named; its drop-ship company is named beside it
 
 - `status` takes `Draft`, `Open`, `Closed` or `Cancelled`
 
@@ -1491,7 +1525,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `line`: that line's ID in the same system, which an earlier import keyed
 - `inventory`: the code the unit was received into, held to the rules receiving holds it to; blank takes the line's own
 - `serial_number`: the serial a unit arrived under; a serialized part's units each take a row of their own
-- `inventory_line`: the ID in the same system of the unit this receipt brought in, which arrives on it and takes the line's reservations
+- `inventory_line`: the ID in the same system of the unit this receipt brought in; one already brought over arrives on it, and takes a purchase order line's reservations
 
 - `received_against` takes `Purchase order line`, `Customer return line`, `Manifest line`, `Repair order line` or `Customer exchange`
 - `trace_type` takes `Air carrier`, `Repair station`, `OEM`, `Distributor`, `Government` or `Other`
@@ -1527,7 +1561,22 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `fob` | FOB | string | no |  | `port_dest`, `named_place`, `incoterm_place` |  |
 | `billing_party` | Freight paid by | string | no |  | `bill_freight_via`, `freight_billing` |  |
 | `promised_on` | Promised on | date | no |  | `promise_date`, `initial_promise_date`, `due_date` |  |
+| `updated_promise_on` | Updated promise | date | no |  | `update_promise_date`, `updated_promise_date` |  |
 | `return_to` | Return-to facility | string | no | a facility, or its ID in another system | `return_to_facility`, `ship_to_location` |  |
+| `ship_to_street` | Ship-to street | string | no |  | `ship_to_address`, `shipping_street` |  |
+| `ship_to_city` | Ship-to city | string | no |  | `shipping_city` |  |
+| `ship_to_region` | Ship-to state or region | string | no |  | `ship_to_state`, `shipping_state` |  |
+| `ship_to_postal_code` | Ship-to postal code | string | no |  | `ship_to_zip`, `shipping_postal_code` |  |
+| `ship_to_country` | Ship-to country | string | no | a country | `shipping_country` |  |
+| `drop_ship_company` | Drop ship company | string | no | a company, or its ID in another system | `dropship_to_account`, `drop_ship_to` |  |
+| `drop_ship_address` | Drop ship address | string | no |  | `dropship_site`, `drop_ship_site` |  |
+| `drop_ship_street` | Drop ship street | string | no |  | `dropship_street` |  |
+| `drop_ship_city` | Drop ship city | string | no |  | `drop_ship_city` |  |
+| `drop_ship_region` | Drop ship state or region | string | no |  | `drop_ship_state`, `drop_ship_state` |  |
+| `drop_ship_postal_code` | Drop ship postal code | string | no |  | `drop_ship_zip`, `drop_ship_postal_code` |  |
+| `drop_ship_country` | Drop ship country | string | no | a country | `drop_ship_country` |  |
+| `drop_ship_attn` | Drop-ship attn | string | no |  | `dropship_attn` |  |
+| `drop_ship_email_address` | Drop ship email address | string | no |  | `drop_ship_email` |  |
 | `external_notes` | Notes to shop | string | no |  | `external_comments`, `notes`, `notes_to_shop`, `shop_notes` |  |
 | `internal_notes` | Internal notes | string | no |  | `internal_comments`, `internal_note` |  |
 | `vendor_notes` | Vendor notes | string | no |  | `vendor_comments` |  |
@@ -1535,11 +1584,16 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_system` | System | string | no |  | `source_system` |  |
 
 - `buyer`: a member's name or email address; blank brings a new order over with no buyer
+- `status`: an order given Shipped to shop comes over as a draft, and becomes Shipped to shop once a line imported with a Shipped on day is on it
 - `priority`: blank is Routine
 - `ship_via`: blank takes the vendor's preferred ship via
+- `updated_promise_on`: the date the shop moved its first promise to; the first promise itself where the order has none
 - `return_to`: where the shop sends the units back; blank returns them to your default facility
+- `drop_ship_company`: naming it, or a drop-ship address, makes the order a drop ship
+- `drop_ship_address`: a company address by its ID in the row's system, else its uuid
+- `drop_ship_street`: an address typed out, where no drop-ship address is named; its drop-ship company is named beside it
 
-- `status` takes `Draft` or `Cancelled`
+- `status` takes `Draft`, `Shipped to shop` or `Cancelled`
 - `priority` takes `Low`, `Routine`, `High` or `AOG`
 - `billing_party` takes `Prepaid`, `Bill recipient`, `Bill third party`, `Collect` or `Prepaid & add`
 
@@ -1562,7 +1616,14 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` |  |
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
 | `inventory_line` | Unit sent | string | no |  | `unit`, `inventory_line_id`, `original_inventory_line` | `IL-2` |
+| `shipped_on` | Shipped on | date | no |  | `shipped_date` |  |
+| `shipment` | Shipment | string | no |  | `release`, `shipment_id`, `release_id` |  |
+| `shipment_number` | Shipment number | integer | no |  | `release_number` |  |
+| `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
+| `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
+| `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
 | `quantity` | Quantity | decimal | no |  | `qty`, `quantity_to_repair` | `1` |
+| `quantity_received` | Quantity received | decimal | no |  | `qty_received` |  |
 | `repair_service` | Repair service | string | no | a repair service, or its ID in another system | `service`, `work_requested` | `Overhaul` |
 | `expected_condition` | Expected condition | string | no | a condition, or its ID in another system | `condition`, `expected_part_condition` | `OH` |
 | `non_oem_allowance` | Non-OEM allowance | string | no |  | `repair_type` |  |
@@ -1582,7 +1643,14 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `part_number`: required unless the row names a `charge` or the unit it sends, whose part it takes; refused beside a charge
 - `charge`: required unless the row names a `part_number`, and refused beside one
 - `inventory_line`: the unit of your own inventory it sends to the shop, by its ID in the row's system or its uuid; blank names no unit yet
+- `shipped_on`: the day its unit shipped to the shop; blank for not shipped, still reserved here
+- `shipment`: the shipment its unit went to the shop on, by its ID in the same system; rows naming one share it, and blank gives the row its own
+- `shipment_number`: the number a new shipment takes; blank takes the next one free
+- `shipped_at`: the date and time it went out, with its offset, on the day Shipped on gives; blank ships it on that day
+- `shipped_by`: who shipped it, by their name in that system, kept as written; blank for nobody named
+- `shipped_by_member`: the member who shipped it, by name or email address, which the shipment credits in place of Shipped by
 - `quantity`: blank takes 1
+- `quantity_received`: how many of the quantity had already come back, which the inventory line it sends must leave out of its count: they are added back to ship; blank is 0. Read only as the row ships the line; give a row of the Receipts import to receive them
 - `expected_condition`: blank takes the repair service's default condition
 - `estimated_unit_cost`: blank takes the vendor's repair price, else 0
 - `inventory`: the inventory the unit comes back into, the one it left when blank
@@ -1615,6 +1683,9 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `shipped_on` | Shipped on | date | no |  | `shipped_date` |  |
 | `shipment` | Shipment | string | no |  | `release`, `shipment_id`, `release_id` |  |
 | `shipment_number` | Shipment number | integer | no |  | `release_number` |  |
+| `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
+| `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
+| `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
 | `quantity_to_issue` | Quantity to issue | decimal | no |  | `issue_on_receipt` |  |
 | `market_value` | Market value | money | no |  | `market_value_each` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
@@ -1628,9 +1699,12 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `quantity_issued`: how many the vendor already used in the repair, which its inventory line no longer counts; blank is 0
 - `quantity_returned`: how many already came back onto its inventory line; blank is 0
 - `quantity_reserved`: how many it still holds of its inventory line, here or at the vendor; blank holds all it hasn't issued or returned
-- `shipped_on`: the day the parts it holds shipped to the vendor; blank keeps them here, reserved
-- `shipment`: the shipment its parts went to the vendor on, by its ID in the same system; rows naming one share it, and blank gives the row its own
+- `shipped_on`: the day the parts it holds shipped to the vendor; blank for not shipped, still reserved here
+- `shipment`: the shipment the parts it holds went to the vendor on, by its ID in the same system; rows naming one share it, and blank gives the row its own
 - `shipment_number`: the number a new shipment takes; blank takes the next one free
+- `shipped_at`: the date and time it went out, with its offset, on the day Shipped on gives; blank ships it on that day
+- `shipped_by`: who shipped it, by their name in that system, kept as written; blank for nobody named
+- `shipped_by_member`: the member who shipped it, by name or email address, which the shipment credits in place of Shipped by
 - `quantity_to_issue`: of the parts at the vendor, how many issue as the repaired unit is received, which then carries their cost; blank is 0
 - `market_value`: each part's market value, in the account's currency
 
@@ -1652,9 +1726,11 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 |---|---|---|---|---|---|---|
 | `shipment` | Shipment | string | yes | a shipment, or its ID in another system | `release`, `shipment_id`, `release_id` | `S-1` |
 | `sales_order_line` | Sales order line | string | no | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
+| `shipment_line` | Shipment line | string | no | a shipment line, or its ID in another system | `shipment_line_id`, `release_line`, `release_line_id` |  |
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
 | `quantity` | Quantity | decimal | no |  | `qty`, `quantity_billed` |  |
 | `unit_price` | Unit price | money | yes |  | `price`, `billed_price` | `1250.00` |
+| `description` | Description | string | no |  | `line_description`, `line_comments` |  |
 | `number` | Invoice number | integer | no |  | `invoice_number` | `9001` |
 | `invoice_date` | Invoice date | date | yes |  | `invoiced_on`, `date` | `2024-03-21` |
 | `status` | Status | string | yes |  | `invoice_status` | `Paid` |
@@ -1662,6 +1738,12 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `paid_on` | Paid on | date | no |  | `paid`, `date_paid` |  |
 | `voided_on` | Voided on | date | no |  | `voided`, `date_voided` |  |
 | `customer_po_number` | Customer PO | string | no |  | `customer_po`, `po`, `po_number` |  |
+| `payment_term` | Payment terms | string | no | a payment term, or its ID in another system | `terms`, `payment_terms` |  |
+| `bill_to_street` | Bill-to street | string | no |  | `bill_to_address`, `billing_street` |  |
+| `bill_to_city` | Bill-to city | string | no |  | `billing_city` |  |
+| `bill_to_region` | Bill-to state or region | string | no |  | `bill_to_state`, `billing_state` |  |
+| `bill_to_postal_code` | Bill-to postal code | string | no |  | `bill_to_zip`, `billing_postal_code` |  |
+| `bill_to_country` | Bill-to country | string | no | a country | `billing_country` |  |
 | `corrected` | Corrected | money | no |  | `corrected_amount` |  |
 | `corrected_on` | Corrected on | date | no |  | `correction_date` |  |
 | `corrected_by` | Corrected by | string | no |  | `correction_number` |  |
@@ -1669,14 +1751,18 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_system` | System | string | no |  | `source_system` |  |
 
 - `sales_order_line`: required unless the row names a `charge`, and refused beside one
+- `shipment_line`: the ID in the same system of the shipment's line the row bills, needed only where the shipment ships the order line on more than one
 - `charge`: required unless the row names a `sales_order_line`, and refused beside one; a charge added to the bill
-- `quantity`: on a `charge` row, how many it bills, 1 when blank; on a `sales_order_line` row, what shipped, given or left blank
+- `quantity`: how many the row bills: on a `sales_order_line` row, no more than shipped, and blank bills all that shipped, or on a later upload leaves a draft's line as it is; on a `charge` row, 1 when blank
 - `unit_price`: below 0 only for a charge, as a discount is; a part's is 0 or more
+- `description`: what the invoice says of the line; blank gives a new line the sales order line's or the charge's own, and leaves a draft's line as it is
+- `payment_term`: blank takes the sales order's
+- `bill_to_street`: blank takes the sales order's bill-to
 - `corrected`: how much a later credit took off the line, which comes over as a correction of the sent invoice; needs `corrected_on`
 - `corrected_on`: the day of that credit; an invoice's lines corrected on one day under one `corrected_by` share one correction
 - `corrected_by`: another system's number for that credit, kept in the correction's internal notes; the correction takes CorePilot's next invoice number
 
-- `status` takes `Sent`, `Paid` or `Void`
+- `status` takes `Draft`, `Sent`, `Paid` or `Void`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
 
@@ -1696,6 +1782,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `sales_order_line` | Sales order line | string | yes | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
 | `return_line` | Return line ID in another system | string | no |  | `return_line_id`, `customer_return_line`, `customer_return_line_id` | `RL-1` |
 | `shipment` | Shipment | string | yes | a shipment, or its ID in another system | `release`, `shipment_id`, `release_id` | `S-1` |
+| `shipment_line` | Shipment line | string | no | a shipment line, or its ID in another system | `shipment_line_id`, `release_line`, `release_line_id` |  |
 | `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_returned` | `1` |
 | `unit_price` | Credit price | money | no |  | `price`, `credit_price` |  |
 | `status` | Status | string | yes |  | `return_status` | `Closed` |
@@ -1708,8 +1795,9 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
 
-- `return_line`: keys the return's line the row is, so a receipts import's row can name it
+- `return_line`: keys the return's line the row is, so a receipts or credit memos import's row can name it
 - `shipment`: the shipment the line came back from
+- `shipment_line`: the ID in the same system of the shipment's line that came back, needed only where the shipment ships the order line on more than one
 - `unit_price`: what a unit is credited at, the line's sold price when blank
 - `assignee`: a member's name or email address; a return's rows share it
 - `return_type`: what the customer is owed; a return's rows share it
@@ -1717,7 +1805,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `reason`: why the line came back, added to your return reasons where it isn't one yet
 - `inventory`: the inventory the line's units come back into, the one they shipped from when blank
 
-- `status` takes `Open` or `Closed`
+- `status` takes `Open`, `Closed` or `Cancelled`
 - `return_type` takes `Credit`, `Warranty repair` or `Warranty replacement`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
@@ -1739,19 +1827,32 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `customer_return` | Customer return | string | yes | a customer return, or its ID in another system | `return`, `rma`, `return_id` | `R-1` |
 | `sales_order_line` | Sales order line | string | yes | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
 | `shipment` | Shipment | string | no | a shipment, or its ID in another system | `release`, `shipment_id`, `release_id` |  |
+| `return_line` | Return line | string | no | a customer return line, or its ID in another system | `return_line_id`, `customer_return_line`, `customer_return_line_id` |  |
 | `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_credited` | `1` |
 | `unit_price` | Credit price | money | yes |  | `price`, `credit_price` | `1250.00` |
+| `description` | Description | string | no |  | `line_description`, `line_comments` |  |
 | `number` | Credit memo number | string | no |  | `credit_memo_number` |  |
 | `invoice_date` | Credit memo date | date | yes |  | `credit_memo_date`, `credited_on`, `date` | `2024-04-05` |
 | `status` | Status | string | yes |  | `credit_memo_status` | `Sent` |
 | `sent_on` | Sent on | date | no |  | `sent`, `date_sent` |  |
+| `voided_on` | Voided on | date | no |  | `voided`, `date_voided` |  |
+| `payment_term` | Payment terms | string | no | a payment term, or its ID in another system | `terms`, `payment_terms` |  |
+| `bill_to_street` | Bill-to street | string | no |  | `bill_to_address`, `billing_street` |  |
+| `bill_to_city` | Bill-to city | string | no |  | `billing_city` |  |
+| `bill_to_region` | Bill-to state or region | string | no |  | `bill_to_state`, `billing_state` |  |
+| `bill_to_postal_code` | Bill-to postal code | string | no |  | `bill_to_zip`, `billing_postal_code` |  |
+| `bill_to_country` | Bill-to country | string | no | a country | `billing_country` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
 
 - `shipment`: the shipment the line came back from, needed only where the return brings it back from more than one
-- `number`: kept in the credit memo's internal notes: it takes CorePilot's next invoice number, since another system's credit memo numbers can repeat its invoices'
+- `return_line`: the ID in the same system of the return's line the row credits, needed only where the return brings the order line back from one shipment on more than one line
+- `description`: what the credit memo says of the line; blank gives a new line the sales order line's own, and leaves a draft's line as it is
+- `number`: kept in the credit memo's internal notes, and it takes CorePilot's next invoice number, unless Credit memo numbers is set to keep it as the invoice number
+- `payment_term`: blank takes the sales order's
+- `bill_to_street`: blank takes the sales order's bill-to
 
-- `status` takes `Draft` or `Sent`
+- `status` takes `Draft`, `Sent` or `Void`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
 
@@ -1800,19 +1901,23 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 |---|---|---|---|---|---|---|
 | `customer` | Customer | string | yes | a company, or its ID in another system | `company`, `account`, `customer_name` | `Aerodynamic Spares` |
 | `amount` | Amount | money | yes |  | `amount_paid`, `payment_amount` | `1000.00` |
+| `refunded` | Refunded | money | no |  | `refund`, `refunded_amount`, `amount_refunded` |  |
 | `paid_on` | Paid on | date | no |  | `date`, `payment_date`, `received_on` | `2024-03-05` |
 | `reference` | Reference | string | no |  | `check_number`, `customer_ref`, `memo` | `Wire 5521` |
 | `currency` | Currency | string | no | a currency | `currency_code` |  |
 | `status` | Status | string | no |  | `payment_status` | `Recorded` |
 | `invoices` | Invoices | list | no |  | `invoice`, `invoice_ids`, `applied_to` |  |
+| `held_for` | Held for orders | list | no |  | `held_for_orders`, `deposit_for`, `orders` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
 
-- `amount`: what the customer left with the business; for a voided one, what it was for
+- `amount`: what the customer paid, before any refund; for a voided one, what it was for
+- `refunded`: how much of the amount was given back to the customer, recorded as a refund on the day it was paid; blank is none
 - `paid_on`: blank is today
 - `currency`: blank takes the customer's, else the organization's
 - `status`: Recorded, or Voided for one the source cancelled; blank or Open is Recorded
-- `invoices`: the IDs in the same system of the invoices it is applied to; on a re-send, it is unapplied from that system's invoices the cell leaves out
+- `invoices`: each invoice it is applied to, as the invoice's ID in the same system, an equals sign and the amount, such as 2041=300.00; an ID alone keeps what is applied to that invoice; on a re-send, it is unapplied from that system's invoices the cell leaves out
+- `held_for`: each sales order it is held for, as the order's ID in the same system, an equals sign and the amount, such as 1042=300.00; on a re-send, it is no longer held for that system's orders the cell leaves out
 
 - `status` takes `Recorded` or `Voided`
 
@@ -1849,19 +1954,51 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `purchase_order_line`: the order line it bills; required unless the row names a `repair_order_line`, and refused beside one
 - `repair_order_line`: the repair order line it bills; required unless the row names a `purchase_order_line`, and refused beside one
 - `unit_cost`: what the vendor billed a unit, 0 or more
-- `serial_number`: the received unit it bills first; blank bills the earliest
+- `serial_number`: the received unit it bills first; blank bills the earliest no other row names
 - `invoice_number`: required on an approved one
 - `invoice_date`: required on an approved one
 - `due_on`: blank takes the payment terms'
-- `status`: Approved, or Draft for one the source never approved
+- `status`: Approved, Draft for one the source never approved, or Cancelled
 - `quantity_paid`: how many of its units the books paid before the cut-over, settled on the voucher as it is approved; an approved one's only
 
-- `status` takes `Draft` or `Approved`
+- `status` takes `Draft`, `Approved` or `Cancelled`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
 
 ```jsonl
 {"voucher":"V-1","purchase_order_line":"L-1","quantity":"2","unit_cost":"125.50","invoice_number":"INV-77","invoice_date":"2024-03-21","status":"Approved","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
+```
+
+## Vendor payments
+
+- `import_type`: `vendor_payments`
+- Row schema: `VendorPaymentImportRow`
+- Key column: `external_key`
+- Migrates: only, as `migrating`, each row naming its record's ID in another system as `external_key`
+
+| Key | Label | Type | Required | Reference | Aliases | Example |
+|---|---|---|---|---|---|---|
+| `purchase_order` | Purchase order | string | no | a purchase order, or its ID in another system | `po`, `po_id` | `PO-4101` |
+| `repair_order` | Repair order | string | no | a repair order, or its ID in another system | `ro`, `ro_id` |  |
+| `amount` | Amount | money | yes |  | `amount_paid`, `payment_amount` | `1000.00` |
+| `paid_on` | Paid on | date | no |  | `date`, `payment_date` | `2024-03-05` |
+| `reference` | Reference | string | no |  | `check_number`, `memo` | `Wire 5521` |
+| `status` | Status | string | no |  | `payment_status` | `Recorded` |
+| `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
+| `external_system` | System | string | no |  | `source_system` |  |
+
+- `purchase_order`: the order it was paid on; required unless the row names a `repair_order`, and refused beside one
+- `repair_order`: the repair order it was paid on; required unless the row names a `purchase_order`, and refused beside one
+- `amount`: what the vendor was paid, in the order's currency; for a voided one, what it was for
+- `paid_on`: blank is today
+- `status`: Recorded, or Voided for one the source cancelled; blank is Recorded
+
+- `status` takes `Recorded` or `Voided`
+
+Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
+
+```jsonl
+{"purchase_order":"PO-4101","amount":"1000.00","paid_on":"2024-03-05","reference":"Wire 5521","status":"Recorded","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
 ```
 
 ## Manifests
@@ -2161,7 +2298,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `purpose`: what the account is the default for, by its key or its label
 - `ledger_account`: its code or name; blank takes off the default the row's ID holds
 
-- `purpose` takes `inventory_acquisition`, `inventory_repair`, `cogs_acquisition`, `cogs_repair`, `revenue`, `freight_revenue`, `non_inventory_expense`, `freight_expense`, `rounding`, `inventory_adjustment`, `opening_balance_equity`, `capitalized_cost`, `unbilled_expense`, `credit_card_fee_revenue`, `wire_transfer_fee_revenue`, `core_charge_revenue`, `sales_tax_payable`, `accounts_receivable`, `accounts_payable`, `vouchers_payable`, `voucher_variance`, `fx_gain_loss`, `customer_deposits`, `consignor_accrual`, `consignor_payable`, `investor_expense`, `investor_accrual`, `investor_payable`, `repair_expense`, `exchange_core_repair`, `exchange_core_awaiting`, `rma_clearing`, `repair_inventory_accrual`, `wo_wip_parts`, `wo_wip_labor`, `wo_wip_misc_charge`, `teardown_wip`, `wo_revenue`, `wo_revenue_labor`, `wo_revenue_parts`, `wo_cogs`, `wo_cogs_labor`, `wo_cogs_parts`, `wo_cogs_misc_charge`, `wo_labor`, `wo_warranty_expense`, `inventory_on_lease`, `lease_revenue`, `lease_cogs` or `lease_expense`
+- `purpose` takes `inventory_acquisition`, `inventory_repair`, `cogs_acquisition`, `cogs_repair`, `revenue`, `freight_revenue`, `non_inventory_expense`, `freight_expense`, `rounding`, `inventory_adjustment`, `opening_balance_equity`, `capitalized_cost`, `unbilled_expense`, `credit_card_fee_revenue`, `wire_transfer_fee_revenue`, `core_charge_revenue`, `sales_tax_payable`, `accounts_receivable`, `accounts_payable`, `vouchers_payable`, `voucher_variance`, `fx_gain_loss`, `customer_deposits`, `consignor_accrual`, `consignor_payable`, `investor_expense`, `investor_accrual`, `investor_payable`, `repair_expense`, `exchange_core_repair`, `exchange_core_awaiting`, `rma_clearing`, `repair_inventory_accrual`, `wo_wip_parts`, `wo_wip_labor`, `wo_wip_misc_charge`, `teardown_wip`, `wo_revenue`, `wo_revenue_labor`, `wo_revenue_parts`, `wo_cogs`, `wo_cogs_labor`, `wo_cogs_parts`, `wo_cogs_misc_charge`, `wo_labor`, `wo_warranty_expense`, `wo_late_cost`, `wo_late_cost_offset`, `inventory_on_lease`, `lease_revenue`, `lease_cogs` or `lease_expense`
 
 Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
 
