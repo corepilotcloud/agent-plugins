@@ -30,8 +30,8 @@ A `read` token, a `read`-only approval or the `/mcp/readonly` mount sees only th
 | `summarize` | Totals over a type's rows ("what was our win rate last quarter") by the measures `describe` lists under its `summary`, grouped by a dimension, over a `period`, beside the one before with `compare` | read |
 | `create` | A new record, landing as a draft; needs an `idempotency_key` | write |
 | `update` | Merge attributes into a record; `null` clears | write |
-| `act` | A verb that keeps everything or can be undone: `open`, `close`, `trash`, `restore`, `lift` | write |
-| `act_irreversibly` | A verb that cannot be undone: `cancel`, `delete` | destructive |
+| `act` | A verb that keeps everything or can be undone: `open`, `close`, `trash`, `restore`, `lift`; some email a person, push to a connected system (AvSight, QuickBooks, a webhook, a printer) or change access | write |
+| `act_irreversibly` | A verb that cannot be undone: `email` to a customer, vendor or investor, `cancel`, `void`, `delete`, `revoke` | destructive |
 
 ## How to work
 
