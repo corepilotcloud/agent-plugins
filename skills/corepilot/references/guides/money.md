@@ -45,18 +45,18 @@ The investor statement verbs are the same under `/investor_statements`. Pay eith
 
 Overdue is no settlement. The due date is a term of the document: an invoice or voucher carries its own `due_on`, its `invoice_date` plus its payment term's days, fixed once it is sent or approved. `overdue` is true while it is `unpaid` or `partially_paid` after that day; it is read against today, so it can change without any write. `due[]=overdue` narrows either list to those, and `sort=due_on` puts the longest overdue first. Statements carry no terms, so they are never overdue.
 
-Recording a payment posts nothing to the ledger. CorePilot records that a document was paid; cash itself belongs to the connected books.
+Recording a payment posts nothing to the ledger. CorePilot records that a document was paid; the cash itself is accounted for in the connected accounting system.
 
 ## Accounting transactions
 
-Every event that moves money mints one accounting transaction (`/accounting_transactions`, lines under `…/{uuid}/lines`) inside the same write: an invoice or voucher going final, and each inventory movement with a cost (receipt, shipment, scrap, adjustment, pool chargeout, share accrual and settlement, write-off). `activity` names the event, `kind` its shape in the books (`journal`, `invoice`, `credit_memo`, `bill`, `vendor_credit`), and `source` the record it came from. Quantity-only events post nothing.
+Every event that moves money mints one accounting transaction (`/accounting_transactions`, lines under `…/{uuid}/lines`) inside the same write: an invoice or voucher going final, and each inventory movement with a cost (receipt, shipment, scrap, adjustment, pool chargeout, share accrual and settlement, write-off). `activity` names the event, `kind` what it becomes in the accounting system (`journal`, `invoice`, `credit_memo`, `bill`, `vendor_credit`), and `source` the record it came from. Quantity-only events post nothing.
 
 Each line lands on a general-ledger account (`/ledger_accounts`) chosen by the line's purpose, from the inventory's own assignment or else the organization's. Assigning accounts to purposes is not in the API. Statuses:
 
-- `pending`: balanced and waiting to post to the connected books.
+- `pending`: balanced and waiting to post to the accounting system.
 - `failed`: a purpose has no account, the source had no FX rate, or the date falls inside books QuickBooks has closed. `failure` says which. Fix the cause, then `POST /accounting_transactions/{uuid}/repost`, optionally with a new `posted_on`.
 - `skipped`: set aside by hand with `POST …/skip` (from `pending` or `failed`); `POST …/unskip` puts it back in the queue.
-- `posted`: in the connected books. No API verb sets it.
+- `posted`: in the accounting system. No API verb sets it.
 
 A transaction's money is never edited: an event that is undone posts a new, opposite transaction, and `reversal_of` names the original where one reverses another outright.
 

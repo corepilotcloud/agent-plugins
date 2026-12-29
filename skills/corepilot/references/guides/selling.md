@@ -46,7 +46,7 @@ Every path below is under `/api/v1`. Every write answers the record with its `ac
 
     `POST /releases/{uuid}/unship` reverses a shipment while its invoice is unsent. `POST /releases/{uuid}/cancel` calls off an unshipped release and hands its allocations back to the order.
 
-11. **Invoice.** If shipping made no invoice, `POST /releases/{uuid}/invoice` makes the draft. A release has at most one live invoice. Edit its lines on `/invoices/{uuid}/lines` while it is `draft`, then `POST /invoices/{uuid}/send`. Sending needs a customer and at least one line, and refuses while the order is cancelled, trashed, or on an export hold. A sent invoice is posted to the books as an accounting transaction (see [money](money.md)).
+11. **Invoice.** If shipping made no invoice, `POST /releases/{uuid}/invoice` makes the draft. A release has at most one live invoice. Edit its lines on `/invoices/{uuid}/lines` while it is `draft`, then `POST /invoices/{uuid}/send`. Sending needs a customer and at least one line, and refuses while the order is cancelled, trashed, or on an export hold. A sent invoice makes an accounting transaction (see [money](money.md)).
 
 12. **Record payment.** `POST /customer_payments` with `invoice_uuid`, `amount_cents`, `paid_on` and `reference`. Only a sent invoice that is not a credit memo takes a payment; overpaying is allowed and reads `overpaid`. `POST /customer_payments/{uuid}/void` takes one back. The invoice's `settlement`, `paid_cents` and `balance_cents` recount on each.
 

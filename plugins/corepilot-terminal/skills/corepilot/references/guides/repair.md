@@ -14,7 +14,7 @@ Every path below is under `/api/v1`. Each write answers the record with its `act
 
 4. **Ship to the shop.** `POST /releases` with `repair_order_uuid` and the `allocation_uuids` of the lines' units and any issued parts; the release goes to the order's `ship_to_address`. Pick, verify and ship it as in [selling](selling.md) (`/releases/{uuid}/pick`, `/verify`, `/ship`). The first shipped release moves the order `draft` → `at_vendor`.
 
-   A repair release is a shipment, not a sale: the unit stays on our books, still reserved to its line, and reads as at the vendor because its reservation sits on a shipped release. Issued parts are handled the same way until the repaired unit comes back.
+   A repair release is a shipment, not a sale: the unit stays in inventory, still reserved to its line, and reads as at the vendor because its reservation sits on a shipped release. Issued parts are handled the same way until the repaired unit comes back.
 
 5. **Price the work.** When the shop quotes or bills, set `final_unit_cost_cents` on each line with `PATCH /repair_orders/{repair_order_uuid}/lines/{uuid}`. Receiving refuses a line without it.
 
@@ -59,4 +59,4 @@ A unit in stock found wrong (wrong part number, condition or trace documents) is
 - [Buying](buying.md): vouchers, payments and vendor returns
 - [Selling](selling.md): releases and repair lines on a sales order
 - [Stock](stock.md): successor units, protection and tools
-- [Money](money.md): how the repair cost reaches the books
+- [Money](money.md): how the repair cost posts to accounting

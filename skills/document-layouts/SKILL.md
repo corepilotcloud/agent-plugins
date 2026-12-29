@@ -48,7 +48,7 @@ The logo's bytes are a file beside the data: `read(sys.inputs.assets + "/" + let
 | `ledger(data)` | the line table | From `columns` and `rows` |
 | `summary(data)` | the totals | The `totals` rows, right-aligned, the strong ones bold |
 | `callout(data, entry)` | one label and value in an accent box | `entry` is `{label, value}`, in a filled box |
-| `inspections(data)` | each unit's inspection checklist | From `inspections`: per unit a `heading`, the `checklist`, `outcome`, `inspector` and `completed_on`, then its items as a ledger from that entry's `columns` and `rows`; nothing when empty |
+| `inspections(data)` | each inspection checklist the form shows | From `inspections`, which a form with none to print can leave out, so call it as `#if "inspections" in data { inspections(data) }`: per checklist a `heading`, the `checklist`, `outcome`, `inspector` and `completed_on`, then its items as a ledger from that entry's `columns` and `rows`; nothing when empty |
 | `notes(label, content)` | a labelled paragraph | Nothing for `none` |
 | `shaded(label, content)` | a labelled paragraph in a shaded box, as every form prints its notes | Nothing for `none` |
 | `bullets(label, items)` | a labelled bulleted list | Nothing when empty |

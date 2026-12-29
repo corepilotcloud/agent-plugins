@@ -26,7 +26,7 @@ Every path below is under `/api/v1`. Each write answers the record with its `act
 
 9. **Enter the vendor's bill.** `POST /purchase_orders/{uuid}/voucher` makes a draft voucher from every received line and charge line not yet vouchered. Adjust it to the vendor's bill: `PATCH /vouchers/{uuid}` for `invoice_number`, `invoice_date` and `payment_term_uuid`, and `/vouchers/{uuid}/lines` for the amounts. A consignment order is not vouchered; consigned stock is not ours to pay for.
 
-10. **Approve it.** `POST /vouchers/{uuid}/approve`. It needs a vendor, the vendor's invoice number and date, at least one line, and an FX rate when the voucher is in another currency. Approval restates the received units' cost to what was billed, posts the bill to the books (see [money](money.md)), and raises what we owe.
+10. **Approve it.** `POST /vouchers/{uuid}/approve`. It needs a vendor, the vendor's invoice number and date, at least one line, and an FX rate when the voucher is in another currency. Approval restates the received units' cost to what was billed, makes the bill's accounting transaction (see [money](money.md)), and raises what we owe.
 
 11. **Record payment.** `POST /vendor_payments` with `voucher_uuid`, `amount_cents`, `paid_on` and `reference`. Only an approved voucher that is not a credit takes a payment. `POST /vendor_payments/{uuid}/void` takes one back.
 
