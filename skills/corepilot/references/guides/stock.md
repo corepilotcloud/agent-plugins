@@ -59,12 +59,12 @@ A part marked `tool` is kept as a tool; `calibration_required` and `calibration_
 
 - **Shipped on a release** from a sales order: the allocation is consumed and the units' cost leaves inventory ([selling](selling.md)).
 - **Shipped back to a vendor** on a purchase order release: a vendor return or an exchange core ([buying](buying.md)).
-- **Sent to a repair shop**: the unit stays on our books while at the vendor, and is retired and replaced by its successor when it comes back.
-- **Issued to a job** (`/issued_parts`, whose `order` is the purchase or repair order): shipped to the vendor on a release but kept on our books until the order line it serves is received, when it is consumed or put back.
+- **Sent to a repair shop**: the unit stays in inventory while at the vendor, and is retired and replaced by its successor when it comes back.
+- **Issued to a job** (`/issued_parts`, whose `order` is the purchase or repair order): shipped to the vendor on a release but kept in inventory until the order line it serves is received, when it is consumed or put back.
 - **Scrapped** through a rejection, its remaining cost written off.
 - **Counted out**: `POST /inventory_lines/{uuid}/adjust_quantity` with the new `quantity_on_hand` and a `note`. `POST /inventory_lines/{uuid}/adjust_value` restates a unit's `acquisition_cost_cents` or `repair_cost_cents`.
 
-A line with nothing left on hand stays in the books with `status: open`. `POST /inventory_lines/{uuid}/deactivate` hides it from lists and from new reservations; `/activate` brings it back. A unit torn down into a cost pool reads `status: converted`.
+A line with nothing left on hand stays on record with `status: open`. `POST /inventory_lines/{uuid}/deactivate` hides it from lists and from new reservations; `/activate` brings it back. A unit torn down into a cost pool reads `status: converted`.
 
 ## Related guides
 
