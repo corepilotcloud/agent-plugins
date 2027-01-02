@@ -4,9 +4,11 @@ Base URL: `/api/v1`. Sending an import: [`/llms/imports.md`](imports.md); the sa
 
 An import's rows arrive on `POST /imports` as a file (`.xlsx`, `.xls`, `.csv`, `.tsv` or `.jsonl`), pasted `text`, or `rows`. JSONL is the bulk form: one JSON object per line, keyed by the type's column keys below, each value a string, number, boolean or null, and a row's number is its line. `rows` is the same rows sent inline, a JSON array of those objects. Both are mapped by their keys alone, and the import refuses a key that is no column, or a line that isn't an object, before it stores anything: a file's by its line number, `rows`' at `/rows/<i>/<key>`. A spreadsheet's header row is matched to the columns by key, label or alias, each lowercased with every run of other characters read as `_`. Each type's row is also a schema in `/openapi.json`, named below.
 
+A `quantity` column takes a number with at most two decimal places; one with more is a problem on its row.
+
 ## References
 
-A column with a Reference finds its record by the name or code the record goes by, in any case. One whose Reference says "or its ID in another system" (a manufacturer, a classification, a product line, a unit of measure, an applicability, a marketplace, a company, a payment term, a freight term, a ship via, a carrier, a segment, an account owner, a contact role, a facility, a ledger account, a part, a condition, an inventory code, a warehouse, a bin, a protection reason, a rejection reason, a commerce channel, a lead time, a repair service, a work order template, a skill, an employee, a publication, a work station, a work order gate, a delay reason, a removal priority, a supply status, a disposition, an inspection compliance, an NDT quantity status, a contact, a buyer, a salesperson, a lost reason, a charge, a no quote reason, a sales order, a sales order line, a purchase order line, a repair order line, a member, a purchase order, a repair order, a shipment, a shipment line, an assignee, a return reason, a customer return, a customer return line, and an organization) first finds the record by its ID in the system the row's IDs come from: the import's `external_system` option, or the row's own `external_system` where the type takes one. A value that finds nothing is a problem, unless the column adds the record when missing or the import's `value_mappings` match it to one or leave it blank.
+A column with a Reference finds its record by the name or code the record goes by, in any case. One whose Reference says "or its ID in another system" (a manufacturer, a classification, a product line, a unit of measure, an applicability, a sales channel, a company, a payment term, a freight term, a ship via, a carrier, a segment, an account owner, a contact role, a facility, a ledger account, a part, a condition, an inventory code, a warehouse, a bin, a protection reason, a rejection reason, a lead time, a repair service, a work order template, a skill, an employee, a publication, a work station, a work order gate, a delay reason, a removal priority, a supply status, a disposition, an inspection compliance, an NDT quantity status, a contact, a buyer, a salesperson, a lost reason, a charge, a no quote reason, a sales order, a sales order line, a purchase order line, a repair order line, a member, a purchase order, a repair order, a shipment, a shipment line, an assignee, a return reason, a customer return, a customer return line, and an organization) first finds the record by its ID in the system the row's IDs come from: the import's `external_system` option, or the row's own `external_system` where the type takes one. A value that finds nothing is a problem, unless the column adds the record when missing or the import's `value_mappings` match it to one or leave it blank.
 
 ## Source fields
 
@@ -32,7 +34,7 @@ In an import that doesn't migrate, a blank cell leaves the record's value as it 
 | `product_line` | Product line | string | no | a product line, or its ID in another system, added when missing |  |  |
 | `measurement_unit` | Unit of measure | string | no | a unit of measure, or its ID in another system | `uom`, `unit`, `um`, `measurement_unit_code` | `EA` |
 | `applicabilities` | Applicability | list | no | an applicability, or its ID in another system, added when missing | `applicability`, `aircraft`, `platform`, `applications` | `737NG; A320ceo` |
-| `hidden_marketplaces` | Hidden from marketplaces | list | no | a marketplace, or its ID in another system | `hidden_marketplace`, `hide_from_services`, `hidden_from` |  |
+| `hidden_sales_channels` | Hidden from sales channels | list | no | a sales channel, or its ID in another system | `hidden_sales_channel`, `hidden_from_marketplaces`, `hidden_marketplaces`, `hidden_marketplace`, `hide_from_services`, `hidden_from` |  |
 | `ata_chapter` | ATA chapter | string | no | an ATA chapter | `ata`, `chapter` | `72` |
 | `country_of_origin` | Country of origin | string | no | a country | `country`, `origin`, `coo` | `US` |
 | `nsn` | NSN | string | no |  | `national_stock_number`, `niin` | `2840-01-234-5678` |
@@ -246,7 +248,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `facility` | Facility | string | no | a facility, or its ID in another system | `facility_name`, `facility_label` | `Fort Worth` |
 | `bin` | Bin | string | no |  | `bin_name`, `bin_code`, `location`, `location_name`, `location_code`, `loc` | `A-1` |
 | `bin_description` | Bin description | string | no |  | `location_description` | `Rack A, shelf 1` |
-| `hidden_marketplaces` | Hidden from marketplaces | list | no | a marketplace, or its ID in another system | `hidden_marketplace`, `hide_from_services`, `hidden_from` |  |
+| `hidden_sales_channels` | Hidden from sales channels | list | no | a sales channel, or its ID in another system | `hidden_sales_channel`, `hidden_from_marketplaces`, `hidden_marketplaces`, `hidden_marketplace`, `hide_from_services`, `hidden_from` |  |
 | `version` | Version | string | no |  | `lock_version`, `exported_version` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
@@ -346,7 +348,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `measurement_unit` | Unit of measure | string | no | a unit of measure, or its ID in another system | `uom`, `unit` |  |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `SV` |
 | `offered_condition` | Offered condition | string | no | a condition, or its ID in another system | `offered_cond`, `offered_as` |  |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_on_hand` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_on_hand` | `1` |
 | `inventory` | Inventory code | string | no | an inventory code, or its ID in another system | `owner_code`, `inventory_code` | `MAIN` |
 | `warehouse` | Warehouse | string | no | a warehouse, or its ID in another system | `whse`, `wh` | `MAIN` |
 | `bin` | Bin | string | no | a bin, or its ID in another system | `location`, `loc`, `warehouse_location` | `A-1` |
@@ -444,7 +446,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `uuid` | Line ID | string | no |  | `line_id`, `manifest_line` |  |
 | `line` | Line | integer | no |  |  |  |
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
-| `quantity` | Quantity | decimal | no |  | `qty`, `expected` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `expected` | `1` |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `AR` |
 | `serial_number` | Serial number | list | no |  | `serial`, `sn`, `serial_no`, `serials` | `SN-2201` |
 | `description` | Description | string | no |  | `desc`, `nomenclature` | `HPT blade` |
@@ -476,7 +478,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `OH` |
 | `customer` | Customer | string | no | a company, or its ID in another system | `company`, `customer_name` |  |
 | `company_segment` | Segment | string | no | a segment, or its ID in another system | `segment` |  |
-| `commerce_channel` | Commerce channel | string | no | a commerce channel, or its ID in another system |  |  |
+| `sales_channel` | Sales channel | string | no | a sales channel, or its ID in another system |  |  |
 | `minimum_quantity` | Min qty | integer | no |  | `min_qty`, `minimum`, `qty_break` | `1` |
 | `unit_price` | Unit price | money | yes |  | `price`, `sell_price` | `1250.00` |
 | `currency` | Currency | string | no | a currency | `currency_code` | `USD` |
@@ -700,7 +702,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no`, `product` | `MS28775-224` |
 | `description` | Description | string | no |  | `desc`, `nomenclature` | `O-ring` |
 | `material_type` | Type | string | no |  | `type` | `Consumable` |
-| `quantity_requested` | Qty requested | decimal | yes |  | `quantity`, `qty` | `2` |
+| `quantity_requested` | Qty requested | quantity | yes |  | `quantity`, `qty` | `2` |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `NE` |
 | `multiplied_by_quantity_to_repair` | Multiplied by quantity to repair | boolean | no |  | `multiply_by_wo_qty`, `multiplied` |  |
 | `customer_supplied` | Customer supplied | boolean | no |  |  | `no` |
@@ -821,7 +823,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no`, `product` | `MS28775-224` |
 | `description` | Description | string | no |  | `desc`, `nomenclature` | `O-ring` |
 | `material_type` | Type | string | no |  | `type` | `Consumable` |
-| `quantity_requested` | Qty requested | decimal | yes |  | `quantity`, `qty` | `2` |
+| `quantity_requested` | Qty requested | quantity | yes |  | `quantity`, `qty` | `2` |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `NE` |
 | `multiplied_by_quantity_to_repair` | Multiplied by quantity to repair | boolean | no |  | `multiply_by_wo_qty`, `multiplied` |  |
 | `customer_supplied` | Customer supplied | boolean | no |  |  | `no` |
@@ -858,7 +860,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no`, `partnumber` | `CFM56-3-BLADE` |
 | `description` | Description | string | no |  | `desc`, `nomenclature`, `keyword` | `HPT blade` |
 | `condition` | Condition | string | yes | a condition, or its ID in another system | `condition_code`, `cond`, `cd` | `OH` |
-| `quantity` | Quantity | decimal | no |  | `qty`, `qty_available`, `quantity_available`, `available` | `2` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `qty_available`, `quantity_available`, `available` | `2` |
 | `unit_cost` | Unit cost | money | no |  | `cost`, `price`, `unit_price` | `1250.00` |
 | `currency` | Currency | string | no | a currency | `currency_code`, `curr` | `USD` |
 | `serial_number` | Serial number | string | no |  | `serial`, `sn`, `serial_no` |  |
@@ -963,7 +965,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 |---|---|---|---|---|---|---|
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no`, `requested_part_number` | `CFM56-3-BLADE` |
 | `description` | Description | string | no |  | `desc`, `nomenclature`, `part_description` | `HPT blade` |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_requested`, `requested_qty` | `2` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_requested`, `requested_qty` | `2` |
 | `condition` | Condition | string | no |  | `condition_code`, `cond`, `conditions` | `OH` |
 | `need_by` | Need by | date | no |  | `need_by_date`, `required_by`, `required_date`, `due_date` | `2026-12-01` |
 | `comment` | Customer comment | string | no |  | `comments`, `customer_comment`, `notes`, `note`, `remarks` |  |
@@ -987,7 +989,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 |---|---|---|---|---|---|---|
 | `part_number` | Part number | string | yes | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
 | `description` | Description | string | no |  | `desc`, `nomenclature`, `part_description` | `HPT blade` |
-| `quantity` | Quantity | decimal | no |  | `qty` | `2` |
+| `quantity` | Quantity | quantity | no |  | `qty` | `2` |
 | `condition` | Condition | string | no |  | `condition_code`, `cond`, `conditions` | `OH` |
 | `need_by` | Need by | date | no |  | `need_by_date`, `required_by`, `required_date`, `due_date` | `2026-12-01` |
 | `external_notes` | Notes to vendor | string | no |  | `notes`, `note`, `remarks`, `comments` |  |
@@ -1022,12 +1024,12 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `sent_on` | Sent on | date | no |  | `sent`, `date_sent` |  |
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
 | `description` | Description | string | no |  | `desc`, `nomenclature` |  |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_requested` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_requested` | `1` |
 | `condition` | Condition | list | no | a condition, or its ID in another system | `condition_code`, `conditions`, `cond` | `SV` |
 | `request_type` | Type | string | no |  | `type`, `type_requested` | `Outright` |
 | `priority` | Priority | string | no |  | `urgency` |  |
 | `quoted_unit_cost` | Quoted unit cost | money | no |  | `price`, `quoted_price` | `1250.00` |
-| `quantity_quoted` | Quantity quoted | decimal | no |  | `quoted_quantity` |  |
+| `quantity_quoted` | Quantity quoted | quantity | no |  | `quoted_quantity` |  |
 | `quoted_condition` | Quoted condition | string | no | a condition, or its ID in another system | `condition_quoted`, `condition_code_quoted` |  |
 | `quoted_part_number` | Quoted part number | string | no | a part, or its ID in another system | `product_quoted`, `part_number_quoted` |  |
 | `quoted_serial_number` | Quoted serial number | string | no |  | `serial_number`, `serial` |  |
@@ -1107,10 +1109,10 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
 | `description` | Description | string | no |  |  |  |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `SV` |
-| `quantity` | Quantity | decimal | no |  | `qty` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty` | `1` |
 | `unit_price` | Unit price | money | no |  | `price` | `1250.00` |
 | `requested_part_number` | Requested part number | string | no | a part, or its ID in another system | `requested_pn`, `asked_part_number` |  |
-| `quantity_requested` | Quantity requested | decimal | no |  | `requested_qty`, `requested_quantity` |  |
+| `quantity_requested` | Quantity requested | quantity | no |  | `requested_qty`, `requested_quantity` |  |
 | `need_by` | Need by | date | no |  | `need_by_date`, `required_by` |  |
 | `priority` | Priority | string | no |  | `urgency` |  |
 | `no_quote_reason` | No quote reason | string | no | a no quote reason, or its ID in another system, added when missing | `no_quote` |  |
@@ -1144,7 +1146,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 - `vendor_inventory_line`: its ID in the row's system, else its uuid; one of the line's part and the quote's organization
 
 - `status` takes `Draft`, `Sent`, `Won` or `Lost`
-- `channel` takes `Manual`, `Email`, `Phone`, `Chat`, `ILS`, `PartsBase`, `Marketplace` or `Commerce channel`
+- `channel` takes `Manual`, `Email`, `Phone`, `Chat`, `ILS`, `PartsBase`, `Marketplace` or `Website`
 - `priority` takes `Low`, `Routine`, `High` or `AOG`
 - `request_type` takes `Outright`, `Exchange` or `Repair`
 - `exchange_type` takes `Cost plus` or `Flat rate`
@@ -1237,7 +1239,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `SV` |
-| `quantity` | Quantity | decimal | no |  | `qty` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty` | `1` |
 | `unit_price` | Unit price | money | no |  | `price` | `1250.00` |
 | `need_by` | Need by | date | no |  | `need_by_date`, `required_by`, `due_date` |  |
 | `customer_reference` | Customer reference | string | no |  | `customer_ref` |  |
@@ -1299,7 +1301,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` | `IL-1` |
 | `purchase_order_line` | Purchase order line | string | no | a purchase order line, or its ID in another system | `po_line` |  |
 | `repair_order_line` | Repair order line | string | no | a repair order line, or its ID in another system | `ro_line` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_allocated` | `1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_allocated` | `1` |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
 
@@ -1325,7 +1327,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `shipment_line` | Shipment line ID in another system | string | no |  | `shipment_line_id`, `release_line`, `release_line_id` |  |
 | `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` |  |
 | `allocation` | Allocation | string | no |  | `allocation_id`, `reservation` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_shipped` | `1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_shipped` | `1` |
 | `unit_cost` | Unit cost | money | no |  | `acquisition_cost`, `cost`, `cost_per_unit` |  |
 | `unit_repair_cost` | Unit repair cost | money | no |  | `repair_cost` |  |
 | `shipped_on` | Shipped on | date | no |  | `ship_date`, `shipped`, `date_shipped` | `2024-03-20` |
@@ -1444,7 +1446,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `SV` |
-| `quantity` | Quantity | decimal | no |  | `qty` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty` | `1` |
 | `unit_cost` | Unit cost | money | no |  | `cost`, `price`, `unit_price` | `1250.00` |
 | `need_by` | Need by | date | no |  | `need_by_date`, `required_by` |  |
 | `promised_on` | Promised on | date | no |  | `expected_on`, `expected_by`, `expected_date`, `promise_date`, `due_date` |  |
@@ -1495,7 +1497,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `received_against` | Received against | string | yes |  | `received_against_type`, `line_kind` | `Purchase order line` |
 | `line` | Line | string | yes |  | `line_id`, `order_line` | `L-1` |
 | `received_part_number` | Received part number | string | no | a part, or its ID in another system | `received_pn`, `received_part`, `part_received` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_received` | `1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_received` | `1` |
 | `received_on` | Received on | date | yes |  | `receive_date`, `received`, `date_received` | `2024-03-20` |
 | `number` | Receipt number | integer | no |  | `receipt_number` | `7001` |
 | `warehouse` | Warehouse | string | no | a warehouse, or its ID in another system | `received_into`, `whse` |  |
@@ -1528,7 +1530,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 
 - `received_against`: the kind of line the unit was received against: Purchase order line, Customer return line, Manifest line, Repair order line, Customer exchange or Sales order line
 - `line`: that line's ID in the same system, which an earlier import keyed
-- `received_part_number`: the part number of the customer's unit on a repair line, where it differs from the line's part; blank takes the line's part
+- `received_part_number`: the part number of the customer's unit on a repair line, or of a core on an exchange, where it differs from the line's part; blank takes the line's part
 - `inventory`: the code the unit was received into, held to the rules receiving holds it to; blank takes the line's own
 - `serial_number`: the serial a unit arrived under; a serialized part's units each take a row of their own
 - `inventory_line`: the ID in the same system of the unit this receipt brought in; one already imported arrives on it, and takes a purchase order line's reservations
@@ -1628,8 +1630,8 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
 | `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
 | `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_to_repair` | `1` |
-| `quantity_received` | Quantity received | decimal | no |  | `qty_received` |  |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_to_repair` | `1` |
+| `quantity_received` | Quantity received | quantity | no |  | `qty_received` |  |
 | `repair_service` | Repair service | string | no | a repair service, or its ID in another system | `service`, `work_requested` | `Overhaul` |
 | `expected_condition` | Expected condition | string | no | a condition, or its ID in another system | `condition`, `expected_part_condition` | `OH` |
 | `non_oem_allowance` | Non-OEM allowance | string | no |  | `repair_type` |  |
@@ -1682,17 +1684,17 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` |  |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code` |  |
 | `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` | `IL-1` |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_to_issue_in_all` | `2` |
-| `quantity_issued` | Quantity issued | decimal | no |  | `issued` | `0` |
-| `quantity_returned` | Quantity returned | decimal | no |  | `restocked`, `quantity_restocked` | `0` |
-| `quantity_reserved` | Quantity reserved | decimal | no |  | `reserved` |  |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_to_issue_in_all` | `2` |
+| `quantity_issued` | Quantity issued | quantity | no |  | `issued` | `0` |
+| `quantity_returned` | Quantity returned | quantity | no |  | `restocked`, `quantity_restocked` | `0` |
+| `quantity_reserved` | Quantity reserved | quantity | no |  | `reserved` |  |
 | `shipped_on` | Shipped on | date | no |  | `shipped_date` |  |
 | `shipment` | Shipment | string | no |  | `release`, `shipment_id`, `release_id` |  |
 | `shipment_number` | Shipment number | integer | no |  | `release_number` |  |
 | `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
 | `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
 | `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
-| `quantity_to_issue` | Quantity to issue | decimal | no |  | `issue_on_receipt` |  |
+| `quantity_to_issue` | Quantity to issue | quantity | no |  | `issue_on_receipt` |  |
 | `market_value` | Market value | money | no |  | `market_value_each` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
@@ -1720,6 +1722,127 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 {"repair_order_line":"ROL-1","inventory_line":"IL-1","quantity":"2","quantity_issued":"0","quantity_returned":"0","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
 ```
 
+## Vendor returns
+
+- `import_type`: `vendor_returns`
+- Row schema: `VendorReturnImportRow`
+- Key column: `external_key`
+- Migrates: only, as `migrating`, each row naming its record's ID in another system as `external_key`
+
+| Key | Label | Type | Required | Reference | Aliases | Example |
+|---|---|---|---|---|---|---|
+| `purchase_order_line` | Purchase order line | string | yes | a purchase order line, or its ID in another system | `po_line`, `line`, `line_id` | `L-1` |
+| `receipt` | Receipt | string | no |  | `receipt_id` | `RC-1` |
+| `serial_number` | Serial number | string | no |  | `serial`, `sn` |  |
+| `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` | `IL-1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_returned` | `1` |
+| `quantity_shipped` | Quantity shipped | quantity | no |  | `shipped`, `shipped_quantity` |  |
+| `shipped_on` | Shipped on | date | no |  | `shipped_date` |  |
+| `shipment` | Shipment | string | no |  | `release`, `shipment_id`, `release_id` |  |
+| `shipment_number` | Shipment number | integer | no |  | `release_number` |  |
+| `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
+| `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
+| `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
+| `quantity_credited` | Quantity credited | quantity | no |  | `credited` |  |
+| `applies_to_bills` | Applies to bills? | boolean | no |  | `applied_to_bills` |  |
+| `credited_on` | Credited on | date | no |  | `credit_date` |  |
+| `number` | Return number | integer | no |  | `return_number`, `rtv_number` | `4401` |
+| `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
+| `external_system` | System | string | no |  | `source_system` |  |
+
+- `purchase_order_line`: the line that bought the units going back
+- `receipt`: the receipt that brought them in, by its ID in the same system; blank takes the one under the row's serial number, else the earliest with enough left
+- `serial_number`: the serial of the unit going back, which finds its receipt
+- `inventory_line`: the unit going back, by its ID in the same system, imported first; required while any is still to ship
+- `quantity`: how many go back in all
+- `quantity_shipped`: how many of them already shipped back, which the inventory line no longer counts; blank is 0
+- `shipped_on`: the day the units shipped to the vendor; blank for not shipped, still reserved here
+- `shipment`: the shipment the units went to the vendor on, by its ID in the same system; rows naming one share it, and blank gives the row its own
+- `shipment_number`: the number a new shipment takes; blank takes the next one free
+- `shipped_at`: the date and time it went out, with its offset, on the day Shipped on gives; blank ships it on that day
+- `shipped_by`: who shipped it, by their name in that system, kept as written; blank for nobody named
+- `shipped_by_member`: the member who shipped it, by name or email address, which the shipment credits in place of Shipped by
+- `quantity_credited`: how many of those shipped back the vendor credited, each on a bill imported first; blank is 0
+- `applies_to_bills`: whether the credit pays off what the bills for those units still owe; blank is yes, and no leaves it to apply later
+- `credited_on`: the credit's date; blank takes the day they shipped
+
+Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
+
+```jsonl
+{"purchase_order_line":"L-1","receipt":"RC-1","inventory_line":"IL-1","quantity":"1","number":"4401","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
+```
+
+## Vendor exchanges
+
+- `import_type`: `vendor_exchanges`
+- Row schema: `VendorExchangeImportRow`
+- Key column: `external_key`
+- Migrates: only, as `migrating`, each row naming its record's ID in another system as `external_key`
+
+| Key | Label | Type | Required | Reference | Aliases | Example |
+|---|---|---|---|---|---|---|
+| `purchase_order_line` | Purchase order line | string | yes | a purchase order line, or its ID in another system | `po_line`, `line`, `line_id` | `L-1` |
+| `quantity_owed` | Cores owed | quantity | yes |  | `cores_owed`, `qty` | `1` |
+| `received_on` | Received on | date | yes |  | `date_received`, `receive_date` | `2024-03-20` |
+| `core_due_on` | Core due | date | no |  | `core_due_date`, `due_on` |  |
+| `status` | Status | string | yes |  | `exchange_status` | `Open` |
+| `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
+| `external_system` | System | string | no |  | `source_system` |  |
+
+- `purchase_order_line`: the exchange line that owes the cores
+- `quantity_owed`: how many cores the vendor was owed in all, those that went back included; each of those is a row of Vendor core returns
+- `received_on`: the day the exchange unit arrived
+- `core_due_on`: blank falls due the line's core due days after it arrived
+- `status`: Open for one that shows Core owed or Core shipped, or has a core still to be imported as sent back: it closes once it owes nothing more
+
+- `status` takes `Open`, `Closed` or `Cancelled`
+
+Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
+
+```jsonl
+{"purchase_order_line":"L-1","quantity_owed":"1","received_on":"2024-03-20","status":"Open","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
+```
+
+## Vendor core returns
+
+- `import_type`: `vendor_core_returns`
+- Row schema: `VendorCoreReturnImportRow`
+- Key column: `external_key`
+- Migrates: only, as `migrating`, each row naming its record's ID in another system as `external_key`
+
+| Key | Label | Type | Required | Reference | Aliases | Example |
+|---|---|---|---|---|---|---|
+| `purchase_order_line` | Purchase order line | string | yes | a purchase order line, or its ID in another system | `po_line`, `line`, `line_id` | `L-1` |
+| `inventory_line` | Inventory line | string | yes |  | `unit`, `core`, `inventory_line_id` | `IL-1` |
+| `quantity` | Quantity | quantity | yes |  | `qty` | `1` |
+| `shipped_on` | Shipped on | date | no |  | `shipped_date` |  |
+| `shipment` | Shipment | string | no |  | `release`, `shipment_id`, `release_id` |  |
+| `shipment_number` | Shipment number | integer | no |  | `release_number` |  |
+| `shipped_at` | Shipped at | string | no |  | `ship_time`, `shipped_time` |  |
+| `shipped_by` | Shipped by | string | no |  | `shipper_name` |  |
+| `shipped_by_member` | Shipped by member | string | no | a member, or its ID in another system | `shipped_by_user` |  |
+| `unit_cost` | Unit cost | money | no |  | `acquisition_cost`, `cost` |  |
+| `unit_repair_cost` | Unit repair cost | money | no |  | `repair_cost` |  |
+| `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
+| `external_system` | System | string | no |  | `source_system` |  |
+
+- `purchase_order_line`: the exchange line whose core it is, its exchange imported first
+- `inventory_line`: the core, by its ID in the same system, imported first
+- `shipped_on`: the day the core shipped to the vendor; blank for not shipped, still reserved here
+- `shipment`: the shipment the core went to the vendor on, by its ID in the same system; rows naming one share it, and blank gives the row its own
+- `shipment_number`: the number a new shipment takes; blank takes the next one free
+- `shipped_at`: the date and time it went out, with its offset, on the day Shipped on gives; blank ships it on that day
+- `shipped_by`: who shipped it, by their name in that system, kept as written; blank for nobody named
+- `shipped_by_member`: the member who shipped it, by name or email address, which the shipment credits in place of Shipped by
+- `unit_cost`: what each core cost, read only where its first row says it shipped; blank for none
+- `unit_repair_cost`: what was spent repairing each core, read only where its first row says it shipped; blank for none
+
+Offered only where `GET /import_types` lists them: `external_key`, `external_system`.
+
+```jsonl
+{"purchase_order_line":"L-1","inventory_line":"IL-1","quantity":"1","external_key":"SOURCE-ID-1","source":{"SOURCE_FIELD":"its value"}}
+```
+
 ## Invoices
 
 - `import_type`: `invoices`
@@ -1734,7 +1857,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `sales_order_line` | Sales order line | string | no | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
 | `shipment_line` | Shipment line | string | no | a shipment line, or its ID in another system | `shipment_line_id`, `release_line`, `release_line_id` |  |
 | `charge` | Charge | string | no | a charge, or its ID in another system | `charge_code`, `fee` |  |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_billed` |  |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_billed` |  |
 | `unit_price` | Unit price | money | yes |  | `price`, `billed_price` | `1250.00` |
 | `description` | Description | string | no |  | `line_description`, `line_comments` |  |
 | `number` | Invoice number | integer | no |  | `invoice_number` | `9001` |
@@ -1789,7 +1912,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `return_line` | Return line ID in another system | string | no |  | `return_line_id`, `customer_return_line`, `customer_return_line_id` | `RL-1` |
 | `shipment` | Shipment | string | yes | a shipment, or its ID in another system | `release`, `shipment_id`, `release_id` | `S-1` |
 | `shipment_line` | Shipment line | string | no | a shipment line, or its ID in another system | `shipment_line_id`, `release_line`, `release_line_id` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_returned` | `1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_returned` | `1` |
 | `unit_price` | Credit price | money | no |  | `price`, `credit_price` |  |
 | `status` | Status | string | yes |  | `return_status` | `Closed` |
 | `number` | Return number | integer | no |  | `return_number`, `rma_number` | `3001` |
@@ -1834,7 +1957,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `sales_order_line` | Sales order line | string | yes | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
 | `shipment` | Shipment | string | no | a shipment, or its ID in another system | `release`, `shipment_id`, `release_id` |  |
 | `return_line` | Return line | string | no | a customer return line, or its ID in another system | `return_line_id`, `customer_return_line`, `customer_return_line_id` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_credited` | `1` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_credited` | `1` |
 | `unit_price` | Credit price | money | yes |  | `price`, `credit_price` | `1250.00` |
 | `description` | Description | string | no |  | `line_description`, `line_comments` |  |
 | `number` | Credit memo number | string | no |  | `credit_memo_number` |  |
@@ -1876,17 +1999,19 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | Key | Label | Type | Required | Reference | Aliases | Example |
 |---|---|---|---|---|---|---|
 | `sales_order_line` | Sales order line | string | yes | a sales order line, or its ID in another system | `line`, `order_line`, `line_id` | `L-1` |
-| `quantity_owed` | Cores owed | decimal | yes |  | `cores_owed`, `quantity_on_exchange`, `qty` | `1` |
+| `quantity_owed` | Cores owed | quantity | yes |  | `cores_owed`, `quantity_on_exchange`, `qty` | `1` |
 | `shipped_on` | Shipped on | date | yes |  | `date_shipped`, `ship_date` | `2024-03-20` |
 | `core_due_on` | Core due | date | no |  | `core_due_date`, `due_on` |  |
 | `status` | Status | string | yes |  | `exchange_status` | `Open` |
+| `core_repair_lines` | Core repair lines | list | no | a sales order line, or its ID in another system | `repair_charge_lines` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
 
-- `sales_order_line`: the exchange line whose shipment owes the cores
-- `quantity_owed`: how many cores went out on exchange
+- `sales_order_line`: the line whose shipment owes the cores: an exchange line, or a rental or outright line the source expects a core back on
+- `quantity_owed`: how many cores went out on exchange; 0 only on an Open row whose line has more to ship
 - `shipped_on`: the day the exchange unit shipped
 - `core_due_on`: blank falls due the line's core due days after it shipped
+- `core_repair_lines`: the order's charge lines billing the repair of its cores
 
 - `status` takes `Open`, `Closed` or `Cancelled`
 
@@ -1946,14 +2071,14 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `voucher` | Voucher | string | yes |  | `voucher_id`, `bill`, `bill_id` | `V-1` |
 | `purchase_order_line` | Purchase order line | string | no | a purchase order line, or its ID in another system | `po_line` | `L-1` |
 | `repair_order_line` | Repair order line | string | no | a repair order line, or its ID in another system | `ro_line` |  |
-| `quantity` | Quantity | decimal | yes |  | `qty`, `quantity_billed` | `2` |
+| `quantity` | Quantity | quantity | yes |  | `qty`, `quantity_billed` | `2` |
 | `unit_cost` | Unit cost | money | yes |  | `cost`, `billed_cost` | `125.50` |
 | `serial_number` | Serial number | string | no |  | `serial` |  |
 | `invoice_number` | Vendor invoice number | string | no |  | `vendor_invoice`, `invoice` | `INV-77` |
 | `invoice_date` | Invoice date | date | no |  | `invoiced_on`, `date_of_invoice` | `2024-03-21` |
 | `due_on` | Due on | date | no |  | `due_date` |  |
 | `status` | Status | string | yes |  | `voucher_status` | `Approved` |
-| `quantity_paid` | Quantity paid | decimal | no |  | `paid_quantity` |  |
+| `quantity_paid` | Quantity paid | quantity | no |  | `paid_quantity` |  |
 | `final_bill` | Final bill? | boolean | no |  | `last_bill` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
 | `external_system` | System | string | no |  | `source_system` |  |
@@ -2024,14 +2149,14 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `purchase_order_line` | Purchase order line | string | no |  | `package`, `package_line`, `po_line` |  |
 | `manifest_line` | Manifest line ID in another system | string | no |  | `line_id`, `manifest_line_id` | `ML-1` |
 | `part_number` | Part number | string | no | a part, or its ID in another system | `pn`, `part`, `part_no` | `CFM56-3-BLADE` |
-| `quantity` | Quantity | decimal | no |  | `qty`, `expected` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `expected` | `1` |
 | `condition` | Condition | string | no | a condition, or its ID in another system | `condition_code`, `cond` | `AR` |
 | `serial_number` | Serial number | string | no |  | `serial`, `sn`, `serial_no` |  |
 | `warehouse` | Warehouse | string | no | a warehouse, or its ID in another system | `whse`, `wh` |  |
 | `bin` | Bin | string | no |  | `location`, `loc` |  |
 | `unit_price` | Unit price | money | no |  | `price` |  |
 | `price_effective_from` | Price date | date | no |  | `price_date`, `effective_from` |  |
-| `quantity_scrapped` | Quantity scrapped | decimal | no |  | `scrapped_quantity`, `qty_scrapped`, `scrapped` |  |
+| `quantity_scrapped` | Quantity scrapped | quantity | no |  | `scrapped_quantity`, `qty_scrapped`, `scrapped` |  |
 | `line_status` | Line status | string | no |  | `manifest_line_status` |  |
 | `status` | Status | string | no |  | `manifest_status` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
@@ -2074,7 +2199,7 @@ Offered only where `GET /import_types` lists them: `external_key`, `external_sys
 | `note` | Note | string | no |  | `notes`, `comments` | `Rush` |
 | `transfer_line` | Transfer line ID in another system | string | no |  | `line_id`, `transfer_line_id` | `TL-1` |
 | `inventory_line` | Inventory line | string | no |  | `unit`, `inventory_line_id` | `IL-1` |
-| `quantity` | Quantity | decimal | no |  | `qty`, `quantity_moved` | `1` |
+| `quantity` | Quantity | quantity | no |  | `qty`, `quantity_moved` | `1` |
 | `from_warehouse` | From warehouse | string | no | a warehouse, or its ID in another system | `starting_warehouse` | `CRIB` |
 | `from_inventory` | From inventory code | string | no | an inventory code, or its ID in another system | `from_owner_code` |  |
 | `external_key` | ID in another system | string | no |  | `external_id`, `external_key` |  |
